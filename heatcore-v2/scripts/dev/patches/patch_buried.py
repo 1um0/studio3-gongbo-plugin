@@ -1,6 +1,7 @@
 """云电脑 hb/blender 下运行：管网全部埋地（地面只留路面示踪带 + 检查井盖），校外建筑不建。"""
 import re
-B = '/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hb/blender/heatcore/'
+from pathlib import Path
+B = str(Path(__file__).resolve().parents[3] / "blender" / "heatcore") + "/"
 
 # ---------- common.py：检查井盖材质 ----------
 p = B + 'common.py'; s = open(p, encoding='utf-8').read()

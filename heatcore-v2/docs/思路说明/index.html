@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>工博热芯 · 网站与内容思路全记录</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 17mm; }
+  @page :first { margin: 0; }
+  :root {
+    --ink: #15171a; --ink-2: #3d4248; --ink-3: #7a8088; --line: #e4e6ea; --bg: #f6f7f8;
+    --heat: #ff6a2b; --peach: #ff9a62; --violet: #7a5cff; --elec: #2f8fd8; --amber: #f5a300; --green: #2fae66; --sky: #3aa3dc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif; color: var(--ink-2); font-size: 10.2pt; line-height: 1.72; }
+  b, strong { color: var(--ink); font-weight: 600; }
+  h1, h2, h3, h4 { color: var(--ink); font-weight: 600; line-height: 1.3; margin: 0; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 1.3em; }
+  li { margin: 0 0 3pt; }
+  .num { font-family: "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: .86em; background: #f1f2f4; padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+
+  /* 封面 */
+  .cover { height: 297mm; position: relative; overflow: hidden; background: #eef0f2; break-after: page; }
+  .cover img { position: absolute; inset: 0 0 14mm 0; width: 100%; height: calc(100% - 14mm); object-fit: cover; object-position: 50% 70%; }
+  .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14mm; background: #fff; }
+  .cover .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.82) 30%, rgba(255,255,255,0) 52%); }
+  .cover .txt { position: absolute; left: 18mm; right: 18mm; top: 26mm; }
+  .cover .brand { display: flex; align-items: center; gap: 10px; font-size: 12pt; font-weight: 600; color: var(--ink); }
+  .cover .brand i { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 200deg, var(--heat), var(--amber), var(--green), var(--sky), var(--violet), var(--heat)); }
+  .cover h1 { margin: 22mm 0 6mm; font-size: 34pt; letter-spacing: -.01em; line-height: 1.18; }
+  .cover h1 em { font-style: normal; color: var(--heat); }
+  .cover .sub { font-size: 13pt; color: var(--ink-2); max-width: 140mm; }
+  .cover .meta { position: absolute; left: 18mm; bottom: 22mm; z-index: 2; right: 18mm; display: flex; justify-content: space-between; font-size: 9.5pt; color: var(--ink-2); background: rgba(255,255,255,.88); padding: 8px 14px; border-radius: 10px; }
+
+  /* 章节 */
+  .ch { break-before: page; }
+  .ch-head { margin: 0 0 12pt; padding-bottom: 8pt; border-bottom: 1.5pt solid var(--ink); display: flex; align-items: baseline; gap: 12pt; }
+  .ch-head .n { font-family: "SF Mono", Menlo, monospace; font-size: 11pt; color: var(--heat); font-weight: 600; }
+  .ch-head h2 { font-size: 19pt; }
+  .lead { font-size: 11.2pt; color: var(--ink); line-height: 1.7; margin-bottom: 12pt; }
+  h3 { break-after: avoid; font-size: 12.5pt; margin: 14pt 0 6pt; display: flex; align-items: center; gap: 8px; }
+  h3::before { content: ""; width: 4px; height: 13pt; border-radius: 2px; background: var(--c, var(--heat)); }
+  h4 { font-size: 10.6pt; margin: 8pt 0 4pt; }
+
+  figure { margin: 6pt 0 12pt; break-inside: avoid; }
+  figure img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); }
+  figcaption { margin-top: 4pt; font-size: 8.6pt; color: var(--ink-3); line-height: 1.55; }
+  figcaption b { color: var(--ink-2); }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7pt; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; }
+  .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt; }
+  .g2 figure, .g3 figure, .g4 figure, .g5 figure { margin: 0; }
+  .grid-wrap { margin: 6pt 0 12pt; break-inside: avoid; }
+  .tall img { max-height: 180mm; width: auto; max-width: 100%; margin: 0 auto; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 12pt; font-size: 9.2pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 5pt 7pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--bg); color: var(--ink); font-weight: 600; border-bottom: 1px solid #d5d8dd; }
+  td.r, th.r { text-align: right; }
+  tr.hl td { background: #fff4ee; }
+  tr.sum td { font-weight: 600; color: var(--ink); border-top: 1px solid var(--ink-3); }
+
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 9pt 11pt; margin: 6pt 0 12pt; background: #fbfbfc; break-inside: avoid; }
+  .box.warm { background: #fff6f1; border-color: #ffd9c6; }
+  .box.cool { background: #f3f8fd; border-color: #d6e7f7; }
+  .box h4 { margin-top: 0; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .quote { border-left: 3px solid var(--heat); padding: 3pt 0 3pt 10pt; margin: 6pt 0 10pt; color: var(--ink); font-size: 10.6pt; }
+  .quote small { display: block; color: var(--ink-3); font-size: 8.6pt; }
+  .tag { display: inline-block; padding: 0 6px; border-radius: 999px; font-size: 8.4pt; line-height: 1.7; background: #f0f1f3; color: var(--ink-2); margin-right: 3px; }
+  .tag.o { background: #fff0e8; color: #c2410c; } .tag.v { background: #f0ecff; color: #5b3fd6; } .tag.g { background: #e9f7ef; color: #1d7f49; }
+
+  /* 流程图 */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 8pt 0 12pt; break-inside: avoid; }
+  .flow .st { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 7pt 8pt; background: #fff; position: relative; }
+  .flow .st + .st { margin-left: 14pt; }
+  .flow .st + .st::before { content: "→"; position: absolute; left: -12pt; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 10pt; }
+  .flow .st .k { font-size: 7.8pt; color: var(--ink-3); font-family: "SF Mono", Menlo, monospace; }
+  .flow .st b { display: block; font-size: 9.8pt; margin: 1pt 0 2pt; }
+  .flow .st span { font-size: 8.2pt; line-height: 1.45; display: block; color: var(--ink-2); }
+  .flow .st.on { border-color: var(--heat); background: #fff7f2; }
+
+  .cascade { display: flex; height: 40pt; border-radius: 6px; overflow: hidden; margin: 6pt 0 4pt; font-size: 8.2pt; color: #fff; break-inside: avoid; }
+  .cascade div { min-width: 62pt; display: flex; flex-direction: column; justify-content: center; padding: 0 7pt; line-height: 1.3; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; margin: 6pt 0 12pt; break-inside: avoid; }
+  .sw { display: flex; align-items: center; gap: 8pt; padding: 6pt 8pt; border: 1px solid var(--line); border-radius: 7px; font-size: 9pt; }
+  .sw i { width: 18pt; height: 18pt; border-radius: 5px; flex: none; }
+  .sw b { display: block; font-size: 9.4pt; }
+
+  .toc { columns: 2; column-gap: 12mm; margin-top: 8pt; }
+  .toc div { display: flex; gap: 8pt; padding: 5pt 0; border-bottom: 1px dashed var(--line); break-inside: avoid; font-size: 10pt; }
+  .toc .n { font-family: "SF Mono", Menlo, monospace; color: var(--heat); width: 18pt; }
+  .toc span:last-child { color: var(--ink-3); font-size: 8.6pt; margin-left: auto; }
+
+  .tl { border-left: 2px solid var(--line); margin: 8pt 0 12pt 5pt; padding-left: 13pt; }
+  .tl .it { position: relative; margin-bottom: 9pt; break-inside: avoid; }
+  .tl .it::before { content: ""; position: absolute; left: -18.5pt; top: 4pt; width: 9pt; height: 9pt; border-radius: 50%; background: #fff; border: 2px solid var(--heat); }
+  .tl .d { font-family: "SF Mono", Menlo, monospace; font-size: 8.2pt; color: var(--ink-3); }
+  .tl .say { color: var(--ink); font-weight: 600; }
+  .tl .do { font-size: 9.4pt; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 6pt 0 12pt; break-inside: avoid; }
+  .kpis div { background: #fff; padding: 8pt 10pt; }
+  .kpis small { display: block; font-size: 8pt; color: var(--ink-3); }
+  .kpis b { font-family: "SF Mono", Menlo, monospace; font-size: 15pt; color: var(--ink); }
+  .kpis b i { font-style: normal; font-size: 8.5pt; color: var(--ink-3); margin-left: 3px; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section class="cover">
+  <img src="img/cover.jpg" alt="">
+  <div class="veil"></div>
+  <div class="txt">
+    <div class="brand"><i></i>工博热芯 · HEAT CORE</div>
+    <h1>算力的热，<em>留在校园里</em><br>网站与内容思路全记录</h1>
+    <p class="sub">同济大学嘉定校区 GPU 余热回收方案：首页 3D、方案内容、视觉语言、交互细节，以及每一次修改背后的理由。</p>
+  </div>
+  <div class="meta"><span>项目目录：桌面 / 死丢丢 / heatcore-v2</span><span>首页 home.html · 沙盘 index.html</span><span>2026 年 12 月</span></div>
+</section>
+
+<!-- 目录 -->
+<section>
+  <div class="ch-head"><span class="n">00</span><h2>目录</h2></div>
+  <p class="lead">这份文档回答两件事：<b>网站上讲了什么</b>（方案内容）、<b>为什么这样讲、这样做</b>（设计和取舍）。所有截图都是现在网站的实际画面，所有数字都来自网站里同一套测算代码。</p>
+  <div class="toc">
+    <div><span class="n">01</span><span>一句话和五个问题</span><span>总纲</span></div>
+    <div><span class="n">02</span><span>起点：原来的沙盘缺什么</span><span>为什么要做首页</span></div>
+    <div><span class="n">03</span><span>方案思路：从一个点到全校一张网</span><span>内容核心</span></div>
+    <div><span class="n">04</span><span>网站结构：一条线讲下来</span><span>信息架构</span></div>
+    <div><span class="n">05</span><span>首页 3D：开场和交互</span><span>体验</span></div>
+    <div><span class="n">06</span><span>说明面板与选中效果</span><span>交互细节</span></div>
+    <div><span class="n">07</span><span>视觉语言：白膜 + 彩色点缀</span><span>风格</span></div>
+    <div><span class="n">08</span><span>基础设施：为什么三座站不够</span><span>内容</span></div>
+    <div><span class="n">09</span><span>场景：一年五种工况</span><span>内容</span></div>
+    <div><span class="n">10</span><span>收益对照：怎么算才公平</span><span>内容</span></div>
+    <div><span class="n">11</span><span>数据来源与诚实边界</span><span>可信度</span></div>
+    <div><span class="n">12</span><span>建模与渲染流程</span><span>Blender → 网页</span></div>
+    <div><span class="n">13</span><span>手机端与沙盘</span><span>适配与分工</span></div>
+    <div><span class="n">14</span><span>迭代全过程：每次反馈改了什么</span><span>时间线</span></div>
+    <div><span class="n">15</span><span>数字与代码：怎么改、怎么验证</span><span>维护</span></div>
+    <div><span class="n">16</span><span>待核实与下一步</span><span>落地</span></div>
+  </div>
+  <div class="box warm" style="margin-top:16pt">
+    <h4>先看结论</h4>
+    <div class="kpis">
+      <div><small>新建算力（三站）</small><b>700<i>kW</i></b></div>
+      <div><small>接热楼栋</small><b>58<i>栋</i></b></div>
+      <div><small>全年余热利用率</small><b>76<i>%</i></b></div>
+      <div><small>新建三站每年少用电</small><b>2,429<i>MWh</i></b></div>
+    </div>
+    <p>按用热负荷在生活区、南区、学院区建三座液冷算力站，用直埋的“工博环线”串起来，45℃ 的余热按温度从高到低给宿舍热水、教学楼采暖和泳池、温室依次使用。和“风冷机房 + 楼里另外供热”相比，同样的算力和热，一年少用约三分之一的电（约 177 万元电费）。数字都是情景测算，待学校数据校准。</p>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">01</span><h2>一句话和五个问题</h2></div>
+  <p class="lead">网站只想让人记住一句话：<b>把算力的热留在校园里。</b>数据中心的热平时被空调和冷却塔白白排掉，而校园一年到头都在烧热水、供暖。把算力放到用热的地方旁边，热就有了去处。</p>
+
+  <h3>看网站的人会按什么顺序发问</h3>
+  <p>观众是老师、评委，以及将来要落地时的后勤处和信息化办公室。他们第一次看到这个项目，心里的问题大致按下面的顺序出现，所以页面也按这个顺序往下排：每一块只回答一个问题，回答完自然引出下一个。</p>
+  <table>
+    <thead><tr><th style="width:8%">顺序</th><th style="width:34%">他们会问</th><th style="width:22%">页面哪一块回答</th><th>核心一句话</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>这东西长什么样、放在哪？</td><td>首页 3D 校园</td><td>三座站在校园里的真实位置，点开就能看</td></tr>
+      <tr><td class="num">2</td><td>热怎么用？45℃ 的水能干什么？</td><td>原理</td><td>热量按温度，一级一级用下去</td></tr>
+      <tr><td class="num">3</td><td>只是三台机器吗？</td><td>基础设施</td><td>是一整套校园能源基础设施，六层一起搭</td></tr>
+      <tr><td class="num">4</td><td>一年四季都用得掉吗？暑假呢？</td><td>场景</td><td>学期里约 87% 用掉，暑假才需要储热</td></tr>
+      <tr><td class="num">5</td><td>到底省多少？</td><td>收益对照</td><td>同样的算力和热，一年少用三分之一的电</td></tr>
+      <tr><td class="num">+</td><td>这些数字可信吗？</td><td>数据来源</td><td>每个数字的出处、假设和待核实项</td></tr>
+    </tbody>
+  </table>
+  <p>最后留一个出口：顶栏右上角“进入沙盘”。想自己换 GPU 型号、卡数、温室面积的人去沙盘里算；首页负责讲清楚，沙盘负责算清楚。</p>
+
+  <h3>贯穿全站的五条原则</h3>
+  <ol>
+    <li><b>先全局、后细节。</b>开场俯视全校，再落到一座站，再点进一台设备；每一层都能退回上一层。</li>
+    <li><b>真实，而不是特效。</b>用同济嘉定校区真实的 OSM 建筑和道路；能源站按真实设备构造建模；管线埋在地下，不画围墙。</li>
+    <li><b>颜色就是图例。</b>校园全部白色，只有和能量有关的东西上色：橙是余热，蓝是电，紫是算力，绿是温室。</li>
+    <li><b>数字只有一个来源。</b>页面上的数字全部由 <code>src/cascade.js</code> 算出，改一个假设，全站一起变，有 41 个测试守着。</li>
+    <li><b>诚实。</b>情景标情景、候选标候选、没算的写出来。说清楚边界本身就是说服力。</li>
+  </ol>
+</section>
+
+<!-- 02 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">02</span><h2>起点：原来的沙盘缺什么</h2></div>
+  <p class="lead">项目一开始只有一个“沙盘”：深色工业控制台风格，围绕一个部署点，调 GPU 型号、卡数、温室面积，看能耗、余热和电费。它很适合算账，但第一次看的人会卡在三个问题上：这是什么、放在哪、为什么要这样做。</p>
+  <figure><img src="img/evo_0_old_sandbox.jpg" alt=""><figcaption><b>改版前的起点：原沙盘（收益对照页）。</b>信息很全，但需要先懂才能看懂；适合会议上逐项讨论，不适合第一印象。</figcaption></figure>
+
+  <h3>当时你给的方向</h3>
+  <div class="quote">“我想升级一下视觉……你看看这个反推一下”“按标准的网站做，先准备顶部栏和 hero，用 Blender 做”“我们要用同济大学嘉定校区做”<small>2026-11-28，项目开始</small></div>
+  <p>从这几句话里我定下了三件事：</p>
+  <ul>
+    <li><b>做一个标准结构的官网首页</b>（顶栏 + hero + 往下滚的内容区块），而不是在沙盘上继续加功能。沙盘保留，作为首页之后的“计算器”。</li>
+    <li><b>视觉从深色控制台换成参考图那种干净的白色体块</b>（白膜 + 少量彩色点缀），这样校园本身就是画面，能量用颜色标出来。</li>
+    <li><b>所有空间内容都落在同济嘉定校区的真实底图上</b>（OpenStreetMap，150 栋建筑、道路、水系），而不是示意图。</li>
+  </ul>
+
+  <h3>首页和沙盘的分工</h3>
+  <table>
+    <thead><tr><th style="width:16%"></th><th style="width:42%">首页 <code>home.html</code></th><th>沙盘 <code>index.html</code></th></tr></thead>
+    <tbody>
+      <tr><td>给谁看</td><td>第一次了解方案的人</td><td>想自己算一算的人</td></tr>
+      <tr><td>讲什么</td><td>全校方案：三站 + 环线 + 六层设施</td><td>单个部署点：GPU 型号、卡数、模块数、温室面积</td></tr>
+      <tr><td>怎么互动</td><td>点 3D 看设施、切工况、看收益</td><td>拖参数、切季节、比较方案、导出</td></tr>
+      <tr><td>收益口径</td><td>全校 700 kW，只比运行用电</td><td>同电费产出 / 同服务省电 / 温室产出</td></tr>
+    </tbody>
+  </table>
+  <p>两边共用同一组对照参数（传统机房 PUE 1.35、供热 COP 3、电价 0.73 元/kWh），所以首页和沙盘讲的“省多少”口径一致，不会互相打架。</p>
+</section>
+
+<!-- 03 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">03</span><h2>方案思路：从一个点到全校一张网</h2></div>
+  <p class="lead">方案的转折来自你的一个追问：<b>“1 是不是太小了，2 是不是串联的考虑的太少了，理论上这个闭环能形成起来吗？”</b>这一章是对这个问题的完整回答，也是整个网站内容的核心。</p>
+
+  <h3>推理链：一步一步推出“三站 + 环线”</h3>
+  <ol>
+    <li><b>热是什么品位？</b>冷板液冷的出水约 45℃。它烧不了开水，也不够高温采暖，只适合“低温用途”。所以不能把它当成锅炉，而要<b>按温度梯级使用</b>。</li>
+    <li><b>谁需要低温热？</b>校园里用热最稳定的是宿舍和食堂的生活热水（自来水从 8–22℃ 预热到 40℃ 左右），其次是教学楼冬季采暖、泳池恒温，最后是只要 20℃ 以上的温室。</li>
+    <li><b>算力放哪？</b>热水管越长损失越大，所以算力要靠近用热的地方。按全校楼栋用热负荷聚出三个中心：生活区、南区、学院区，在附近空地各建一座站，即<b>工博A / B / C</b>。</li>
+    <li><b>建多大？</b>不能按冬天的需求建（冬天缺口极大，按它建，夏天会有大量热无处可去）。按<b>夏季学期的基础用热</b>定规模，合计 <b>700 kW</b>（A 350 · B 200 · C 150）。这样全年大部分热都有去处。</li>
+    <li><b>怎么串？</b>三站之间用一条沿道路直埋的<b>“工博环线”</b>（A→B→C→A）连起来，每站把环线水温补到 45℃。好处是能在站与站之间调配：学院区夏天用不完的热，顺着环线送到宿舍区。</li>
+    <li><b>闭环成立吗？</b>用五种工况的逐日热平衡来检验：学期里每天回收约 11,340 kWh，能用掉约 87%；只有暑假宿舍空了，利用率掉到 25%，大部分热靠干冷器兜底排掉，保证芯片一直有散热出路。全年利用率约 <b>76%</b>。</li>
+  </ol>
+
+  <h3>一天里水温怎么一级一级降下来（冬季学期）</h3>
+  <div class="cascade">
+    <div style="flex:5975;background:var(--heat)"><b style="color:#fff">热水预热 · 高温段</b>45→33℃ · 5,975 kWh</div>
+    <div style="flex:2416;background:var(--peach)"><b style="color:#fff">采暖 · 泳池</b>33→28℃ · 2,416</div>
+    <div style="flex:700;background:var(--green)"><b style="color:#fff">温室</b>28℃ · 167</div>
+    <div style="flex:1344;background:#c98a73"><b style="color:#fff">低温预热</b>→25℃ · 1,344</div>
+  </div>
+  <p style="font-size:8.6pt;color:var(--ink-3)">供水 45℃，每一级把水温再降一点，最后约 25℃ 回到站里重新加热。温度要求越高的用户越靠前；热水预热的低温段接在回水末端，把最后一点热也用掉。</p>
+
+  <figure><img src="img/sec_principle_b.jpg" alt="" style="max-height:82mm;width:auto;max-width:100%"><figcaption><b>“原理”区块（下半）：温度梯级条 + 五种工况的日热量平衡表。</b>表格是检验“闭环能不能成立”的证据：回收多少、用掉多少、管损、散排、缺口，每一行都能对上。</figcaption></figure>
+</section>
+
+<section>
+  <figure><img src="img/sec_principle_a.jpg" alt=""><figcaption><b>网站“原理”区块（上半）。</b>左边是校园平面：红色粗线是工博环线主干，细线是供水和回水支线，彩色块是接热的楼。右边 01–07 七个环节，按热量流动的顺序排列，每个环节一句话 + 关键数字。</figcaption></figure>
+
+  <div class="avoid"><h3>年度热平衡（情景测算）</h3>
+  <table>
+    <thead><tr><th>项目</th><th class="r">全年 MWh</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>回收的余热</td><td class="r num">4,139</td><td>700 kW × 负载 75% × 回收率 90% × 8760 小时</td></tr>
+      <tr class="hl"><td>用掉的热</td><td class="r num">3,147</td><td>热水预热 2,438 · 采暖泳池公共区 691 · 温室 18</td></tr>
+      <tr><td>管网损失</td><td class="r num">459</td><td>按沿路距离计，管网总长约 8.6 km</td></tr>
+      <tr><td>干冷器散排</td><td class="r num">533</td><td>主要在暑假，不算收益</td></tr>
+      <tr><td>学校仍缺的热</td><td class="r num">14,439</td><td>由既有热源补；这正是“基础设施”一章要解决的问题</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box cool">
+    <h4>这一章想让人明白的事</h4>
+    <p>余热不是“多多益善”。规模由<b>夏天能用掉多少</b>决定，空间布局由<b>用热的人在哪</b>决定，串联是为了<b>在站与站之间调配</b>。这三点讲清楚了，“为什么是三座站、为什么是 700 kW、为什么要一条环线”就都有了答案。</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">04</span><h2>网站结构：一条线讲下来</h2></div>
+  <p class="lead">首页从上到下是一条故事线。顶栏的六个链接直接跳到对应区块，底部是页脚。每一块都只回答一个问题，并且结尾自然引出下一块。</p>
+  <div class="flow">
+    <div class="st on"><span class="k">HERO</span><b>3D 校园</b><span>长什么样、放在哪</span></div>
+    <div class="st"><span class="k">01</span><b>原理</b><span>热怎么一级一级用</span></div>
+    <div class="st"><span class="k">02</span><b>基础设施</b><span>六层设施一起搭</span></div>
+    <div class="st"><span class="k">03</span><b>场景</b><span>一年五种工况</span></div>
+    <div class="st"><span class="k">04</span><b>收益对照</b><span>少用多少电</span></div>
+    <div class="st"><span class="k">05</span><b>数据来源</b><span>数字从哪来</span></div>
+  </div>
+  <table>
+    <thead><tr><th style="width:15%">区块</th><th style="width:33%">主要内容</th><th>为什么放在这里</th></tr></thead>
+    <tbody>
+      <tr><td><b>首页 3D</b></td><td>可拖动的嘉定校区实时 3D；五个站点、所有设备、58 栋接热楼都能点</td><td>第一屏先解决“这是什么、在哪”。看得见、点得到，比任何文字都快</td></tr>
+      <tr><td><b>原理</b></td><td>选址逻辑、温度梯级、七个环节、五工况热平衡表</td><td>看完画面，第一个疑问一定是“热怎么用”，所以紧跟在 3D 后面</td></tr>
+      <tr><td><b>基础设施</b></td><td>电、算、储、网、用、管六层；覆盖率阶梯 18% → 49%</td><td>原理讲完会发现缺口很大，自然引出“还需要什么”</td></tr>
+      <tr><td><b>场景</b></td><td>五种工况切换，热量去向条形图，四张用户卡片</td><td>把“全年平均”拆开，正面回答“暑假怎么办”</td></tr>
+      <tr><td><b>收益对照</b></td><td>同算力同热，两种做法的年用电对比</td><td>前面讲清楚“能用”，这里回答“值不值”</td></tr>
+      <tr><td><b>数据来源</b></td><td>底图、报道、硬件规格、假设表、待核实清单</td><td>放在最后，给认真追问的人一个交代</td></tr>
+    </tbody>
+  </table>
+
+  <h3>删掉了什么</h3>
+  <p>早期首页左侧有一张大文字卡片（“算力的热，留在校园里”+ 三个数字 + 按钮）。它挡住了半个 3D 画面，而且内容和下面的区块重复。你说“先把这个卡片删了，好像没什么用”，删掉后第一屏完全交给 3D，标题保留给读屏软件（视觉上隐藏）。</p>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/evo_7_card.jpg" alt=""><figcaption><b>删除前：</b>文字卡片占了左半屏。</figcaption></figure>
+    <figure><img src="img/home.jpg" alt=""><figcaption><b>删除后：</b>第一屏完全是 3D，站点和设备编号直接标在画面里。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">05</span><h2>首页 3D：开场和交互</h2></div>
+  <p class="lead">首页的 3D 是整个网站最花功夫的部分。它经历了“静态渲染图 → 实时 3D → 一切都能点”三步。</p>
+
+  <h3>为什么从静态图改成实时 3D</h3>
+  <p>一开始的 hero 是 Blender 渲染的一张静态图（一个能源站的白膜，或者校园一角）。后来方案从“一个点”扩成“全校一张网”（你在选项里选了“全校一张网”），一张静态图装不下三座站、环线和 58 栋楼，于是改成浏览器里实时渲染的 3D（Three.js），可以拖动、缩放、点击。</p>
+  <p>原来的沙盘有一个“擦除白膜看内部”的交互，和“拖动旋转镜头”冲突。你选择把它改成<b>“余热”开关</b>：打开时，橙色的余热从能源站沿着管线向外推进、点亮。</p>
+
+  <h3>开场动画：先俯视全校，再落到工博A</h3>
+  <div class="g3 grid-wrap">
+    <figure><img src="img/intro_1_top.jpg" alt=""><figcaption><b>① 0 秒：</b>正上方俯视，五个站点标签都在画面里。</figcaption></figure>
+    <figure><img src="img/intro_2_mid.jpg" alt=""><figcaption><b>② 约 2 秒：</b>一边推近一边开始倾斜。</figcaption></figure>
+    <figure><img src="img/home.jpg" alt=""><figcaption><b>③ 约 5 秒：</b>落到工博A，余热从站里向外亮起。</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>为什么先俯视：</b>你说“开场动画从一个俯视图进去”。俯视就是一张地图，观众一眼知道“这是整个校园、有五个点”，再往下飞才有方向感。</li>
+    <li><b>为什么镜头走弧线：</b>镜头沿球面飞，距离按对数缩小，倾斜比推近晚一点开始。这样不会直线穿过半空，像无人机降落。</li>
+    <li><b>为什么方向不变：</b>全程保持“北朝右上”，和常用地图一致，画面不会转，人不会晕。</li>
+    <li><b>细节：</b>手机竖屏视野窄，开场相机自动拉高一些，保证整个校园都在画面里；系统开了“减少动态效果”的用户直接看到落地画面；同一个标签页只播一次，不会每次刷新都等 5 秒。</li>
+  </ul>
+
+  <h3>全校视角 + 余热开关</h3>
+  <figure><img src="img/campus_heat.jpg" alt=""><figcaption><b>“全校”视角，余热开关打开。</b>橙色是工博环线和供水支线，从三座站向外延伸到接热的楼；紫色标签是两个既有算力接入站（D、E）。管线都埋在路下，地面只画示踪。</figcaption></figure>
+</section>
+
+<section>
+  <h3>一切都能点：每个站点、每个点击都有自己的去处</h3>
+  <p>早期的问题是：不管在哪个站，点底部的环节色块都会跳回工博A（你说“现在老是跳到A”）。我把交互改成<b>以“当前站点”为上下文</b>：</p>
+  <ul>
+    <li><b>点站点标签（A–E）：</b>镜头飞到这座站，面板显示全站概况、站内设备、供热的楼。</li>
+    <li><b>点站内设备：</b>飞到这一站的这台设备（不是 A 的），面板写这台设备在这一站的情况。</li>
+    <li><b>点楼：</b>显示这栋楼的用热方式、面积、离站距离，以及“看所属站全站”的按钮。</li>
+    <li><b>点底部环节色块：</b>先在当前站里找；这一站没有这个环节（比如 C 站没有温室），才退回工博A，并在面板上写明位置。</li>
+    <li><b>点基础设施标签：</b>储热、能源管理中心、开闭所、三座中继泵站，各自飞过去。</li>
+    <li><b>点 3D 模型本身：</b>合并成一整块的模型（楼栋换热小室、泵站）会按点击位置找到最近的那一个，而不是一下子拉到全校。</li>
+  </ul>
+  <div class="g3 grid-wrap">
+    <figure><img src="img/st_A.jpg" alt=""><figcaption><b>工博A · 生活区站：</b>沿湖展开，北面教学温室，南侧配套区。</figcaption></figure>
+    <figure><img src="img/st_B.jpg" alt=""><figcaption><b>工博B · 南区站：</b>顺着斜路的狭长空地排布。</figcaption></figure>
+    <figure><img src="img/st_C.jpg" alt=""><figcaption><b>工博C · 学院区站：</b>学院楼只要采暖，不设热泵房。</figcaption></figure>
+    <figure><img src="img/B_dc.jpg" alt=""><figcaption><b>设备：</b>工博B 的液冷算力舱，带“← 工博B”返回。</figcaption></figure>
+    <figure><img src="img/B_user.jpg" alt=""><figcaption><b>楼栋：</b>济人楼，用热方式、面积、离站距离。</figcaption></figure>
+    <figure><img src="img/st_E.jpg" alt=""><figcaption><b>既有算力接入站：</b>工博E · 智信馆，紫色表示候选。</figcaption></figure>
+    <figure><img src="img/btes.jpg" alt=""><figcaption><b>跨季节储热：</b>运动场下钻孔群 + 储热机房。</figcaption></figure>
+    <figure><img src="img/emc.jpg" alt=""><figcaption><b>能源管理中心：</b>两层玻璃小楼，屋面光伏。</figcaption></figure>
+    <figure><img src="img/pump.jpg" alt=""><figcaption><b>中继泵站 P2：</b>半地下泵房，地面只露小房子。</figcaption></figure>
+  </div>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/greenhouse.jpg" alt=""><figcaption><b>底部色块“温室”：</b>只有工博A 有，所以从任何站点进来都飞到 A 北侧。</figcaption></figure>
+    <figure><img src="img/dhw.jpg" alt=""><figcaption><b>底部色块“热水预热”：</b>飞到当前站离得最近的一栋宿舍，楼被染成橙色。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">06</span><h2>说明面板与选中效果</h2></div>
+  <p class="lead">3D 负责“在哪”，面板负责“是什么”。面板和选中效果都按你的反馈改过好几轮，这一章记录它们现在的样子和原因。</p>
+
+  <h3>面板排版：头图 → 标签 → 标题 → 一句话 → 数字卡片 → 下一步</h3>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/fb_panel_before.jpg" alt="" style="max-height:110mm;object-fit:contain"><figcaption><b>改之前（你发来的截图）：</b>站点切换和类别标签挤在一行；数字是一串彩色药丸，看不出哪个重要；配图在最底下，还出现横向滚动条。你说“这个排版改一下”。</figcaption></figure>
+    <figure><img src="img/st_E.jpg" alt=""><figcaption><b>改之后：</b>配图移到最上面当头图；标签单独一行放在标题上方；数字改成“标签 / 大号数字 / 单位”的卡片；纯说明文字降级成浅灰描边小标签；去掉横向滚动。</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>头图在上：</b>人先看图再看字。Blender 渲染的特写就是“这台设备长什么样”的直接回答。</li>
+    <li><b>数字卡片：</b>每个数字都有名字和单位（如“IT 负载 200 kW”“供热楼栋 19 栋”），“约”放进标签里，数字本身干净。</li>
+    <li><b>每一层都有下一步：</b>全站面板列出站内设备和供热的楼；设备面板列出同站其他设备和“← 返回全站”。观众永远不会走进死胡同。</li>
+    <li><b>手机上更紧凑：</b>隐藏头图和长段落，只留标签、标题、数字和设备按钮，放得进屏幕下半部分。</li>
+  </ul>
+
+  <h3>选中效果：从“水波纹”到“贴轮廓的描边”</h3>
+  <p>选中一个东西时，最早做的是从物体底下向外扩散的水波纹圈。你说“下面的水波纹动画不是很好看”。原因很明确：一圈圈扩散的动画抢戏，而且圆圈和物体形状对不上。</p>
+  <p>现在的做法是三层叠加，淡入 0.6 秒后静止：</p>
+  <ul>
+    <li><b>物体本身一层很轻的柔光</b>（颜色跟着类别：算力紫、电蓝、热橙……，非常慢的呼吸）；</li>
+    <li><b>地面上贴着物体外轮廓的一圈圆角描边</b>（按物体在地面上的凸包计算，拐角是圆弧）；</li>
+    <li><b>底下一片很淡的光斑</b>，让选中的东西从白色环境里浮出来。</li>
+  </ul>
+  <p>整座站被选中时<b>不画描边</b>：试过之后发现一圈描边绕着整个站，看起来像围墙，和“不要围栏”的原则冲突。</p>
+  <div class="g3 grid-wrap">
+    <figure><img src="img/B_dc.jpg" alt=""><figcaption>设备：紫色描边贴着两个算力舱。</figcaption></figure>
+    <figure><img src="img/btes.jpg" alt=""><figcaption>储热机房：橙色描边 + 光斑。</figcaption></figure>
+    <figure><img src="img/greenhouse.jpg" alt=""><figcaption>温室：绿色描边。</figcaption></figure>
+  </div>
+
+  <h3>几个“点不了”的坑</h3>
+  <div class="g2 grid-wrap" style="grid-template-columns: 1fr 3fr; align-items:start">
+    <figure><img src="img/fb_close.jpg" alt="" style="max-width:40mm"><figcaption>你发来的截图：“这个好像点不了啊”。</figcaption></figure>
+    <div>
+      <ul>
+        <li><b>× 关闭按钮点不了：</b>右上角的提示条“拖动旋转 · 滚轮缩放 · 点击建筑”在面板打开时变透明，但还盖在按钮上，挡住了点击。改成提示条不接收点击，面板层级高于它。</li>
+        <li><b>“余热 / 能源站 / 全校”被面板挡住：</b>面板打开时盖住了右下角工具条。改成工具条浮在面板上面，面板底部留出位置。</li>
+        <li><b>手机上 × 几乎看不见：</b>面板顶部的渐隐遮罩把按钮也淡没了。手机上去掉遮罩和毛玻璃，只留白色渐变背景，按钮加阴影。</li>
+      </ul>
+      <p>修完后逐个检查了面板里 25 个按钮、× 和工具条在桌面和手机上都能点中。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">07</span><h2>视觉语言：白膜 + 彩色点缀</h2></div>
+  <p class="lead">整个校园是白色的“白膜”（white clay），只有和能量有关的东西才有颜色。这样画面很安静，而颜色本身就是图例：看到橙色就知道是余热，不需要再读说明。</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:var(--heat)"></i><div><b>橙 · 余热</b>供水 45℃、热水预热、储热</div></div>
+    <div class="sw"><i style="background:var(--peach)"></i><div><b>浅橙 · 回水</b>低温用户、采暖、泳池</div></div>
+    <div class="sw"><i style="background:var(--elec)"></i><div><b>蓝 · 电</b>配电、储能、光伏</div></div>
+    <div class="sw"><i style="background:var(--violet)"></i><div><b>紫 · 算力</b>算力舱、既有机房接入、管理中心</div></div>
+    <div class="sw"><i style="background:var(--green)"></i><div><b>绿 · 温室</b>教学温室、作物</div></div>
+    <div class="sw"><i style="background:var(--sky)"></i><div><b>淡蓝 · 冷却与水系</b>干冷器、湖面河道</div></div>
+  </div>
+
+  <h3>“精细”= 真实构造，不是刷颜色</h3>
+  <p>中间有一版我把设备整块刷成高饱和的颜色，你的评价是“颜色太重”“像玩具”。我从中得到的原则是：<b>精细建模指的是真实的构造、尺度和材质</b>：集装箱的波纹板、角件和锁杆，板式换热器的板片和夹紧螺杆，罐体铝皮的接缝、护笼爬梯，风机的网罩；旁边站着 1:1 的检修工人。颜色只出现在现实里本来就有颜色的地方（管道色环、蓝色换热器框架、红色手轮、黄色栏杆）。</p>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/evo_4_color.jpg" alt=""><figcaption><b>之前：</b>设备整块刷色，像积木。</figcaption></figure>
+    <figure><img src="img/evo_5_real.jpg" alt=""><figcaption><b>之后：</b>按真实设备逐件建模，颜色交给标签和选中效果。</figcaption></figure>
+  </div>
+  <div class="g3 grid-wrap">
+    <figure><img src="img/bl_dc.jpg" alt=""><figcaption>液冷算力舱：40 尺箱体、波纹板、检修门、管沟格栅。</figcaption></figure>
+    <figure><img src="img/bl_heat.jpg" alt=""><figcaption>热泵房与换热机组：屋面风机、蓝色板换、叉车和物料。</figcaption></figure>
+    <figure><img src="img/bl_cool.jpg" alt=""><figcaption>干冷器与蓄热罐：风机网罩、罐体护笼和爬梯。</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h3>管道埋在地下</h3>
+  <p>早期的模型里，热网管道架在地面上、沿着楼走。你指出“建在地面之上都是特效了”：现实中校园热网都是<b>直埋在路下</b>的。现在管网全部直埋，地面只表现井盖和路面上淡淡的示踪线；站内的管道走带格栅盖板的管沟，只在设备接口处出地面。</p>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/bl_site_plant.jpg" alt=""><figcaption><b>之前：</b>铜色管道架在地面上穿过校园。</figcaption></figure>
+    <figure><img src="img/campus_heat.jpg" alt=""><figcaption><b>之后：</b>管道在路下，余热开关打开时才在路面上显示热量走向。</figcaption></figure>
+  </div>
+
+  <h3>不画围墙</h3>
+  <p>能源站最早按工业场站的习惯加了围墙和大片硬地。放进校园后显得很突兀，像一块被圈起来的禁区，和“把算力融进校园”的主旨相反。现在每座站按场地形状布置（A 绕湖、B 顺斜路、C 沿主路），设备直接坐在草地和路边，不设围栏。</p>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/bl_overview.jpg" alt=""><figcaption><b>之前：</b>围墙 + 整块硬地的“标准场站”。</figcaption></figure>
+    <figure><img src="img/st_A.jpg" alt=""><figcaption><b>之后：</b>工博A 沿湖岸展开，没有围栏。</figcaption></figure>
+  </div>
+
+  <h3>其他几条</h3>
+  <ul>
+    <li><b>背景浅灰、模型纯白：</b>曾经颜色做反过（背景白、模型灰），你指出后统一成浅灰背景 + 纯白模型，阴影就是地面。</li>
+    <li><b>设备适度放大：</b>能源站设备做了 1.25–1.8 倍放大（A 1.25、B 1.6、C 1.8，按场地大小定），否则在全校视角里只是几个点。页面“数据来源”里写明了这一点。</li>
+    <li><b>树少放一点：</b>你说“树再放少点”。树太多会把站点和管线淹没。</li>
+    <li><b>不闪烁：</b>镜头远近变化很大（从 40 m 到 2.4 km），近裁面跟着镜头距离走，避免远处地面和路面互相穿插闪烁。</li>
+  </ul>
+</section>
+
+<!-- 08 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">08</span><h2>基础设施：为什么三座站不够</h2></div>
+  <p class="lead">做完三座站后你问：<b>“你就做这三个地方吗，我感觉还是不够。”</b>这个问题逼出了方案里最重要的一个发现。</p>
+
+  <h3>关键发现：再加新站，不会增加用户</h3>
+  <p>三座站加一条环线，已经接上了全校 58 栋主要用热建筑。继续加新建站，并不会多出用户，只会让夏天更多热排掉。真正的缺口在<b>冬天</b>：学校冬季用热远大于余热。所以要提高覆盖率，靠的不是“更多新算力”，而是：</p>
+  <ul>
+    <li><b>冬季额外的热源：</b>学校里已经在跑的算力（济事楼、智信馆机房，即工博D / E），它们的热现在被空调白白排掉，用热泵提到 45℃ 接上环线，只在冬季缺热时开；</li>
+    <li><b>把夏天的热搬到冬天：</b>主运动场草坪下 198 孔 × 100 m 的钻孔储热，夏天存、冬天取；</li>
+    <li><b>以及让这一切运转的配套：</b>电、网、调度。</li>
+  </ul>
+  <p>你在选项里回答“都要都要”，于是全部建模，按六层组织：</p>
+  <table>
+    <thead><tr><th style="width:10%">层</th><th>内容</th><th style="width:22%">状态</th></tr></thead>
+    <tbody>
+      <tr><td><b>电</b></td><td>10 kV 开闭所（A 南侧）、各站箱变、储能舱 ×3、屋面和车棚光伏</td><td><span class="tag g">已建模</span></td></tr>
+      <tr><td><b>算</b></td><td>工博A / B / C 新建 700 kW；工博D 济事楼、工博E 智信馆既有机房接入；海光千卡集群</td><td><span class="tag g">已建模</span><span class="tag v">D/E 候选</span><span class="tag o">海光仅情景</span></td></tr>
+      <tr><td><b>储</b></td><td>每站闭式蓄热罐（日调节）；运动场下钻孔储热（跨季节）</td><td><span class="tag g">已建模</span></td></tr>
+      <tr><td><b>网</b></td><td>工博环线 + 支线全部直埋；3 座中继泵站；定压补水和软化水处理</td><td><span class="tag g">已建模</span></td></tr>
+      <tr><td><b>用</b></td><td>58 栋楼各一台换热小室（带热量表）</td><td><span class="tag g">已建模</span></td></tr>
+      <tr><td><b>管</b></td><td>能源管理中心：把算力任务和用热一起排；光纤与热网同沟</td><td><span class="tag g">已建模</span></td></tr>
+    </tbody>
+  </table>
+  <h3>覆盖率阶梯：每加一层，全年用热能覆盖多少</h3>
+  <table>
+    <thead><tr><th>配置</th><th class="r">全校用热覆盖率</th><th>这一层解决了什么</th></tr></thead>
+    <tbody>
+      <tr><td>新建三站</td><td class="r num">18%</td><td>基础：学期里的热基本用掉</td></tr>
+      <tr><td>+ 既有算力接入（D、E）</td><td class="r num">30%</td><td>冬季多了 2,162 MWh 热</td></tr>
+      <tr><td>+ 跨季节储热</td><td class="r num">32%</td><td>夏存 433 MWh、冬取 238 MWh；新建算力的热利用率从 76% 提到 82%</td></tr>
+      <tr class="hl"><td>+ 海光集群（情景）</td><td class="r num">49%</td><td>位置未公开，只作情景</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <figure><img src="img/sec_infra.jpg" alt=""><figcaption><b>网站“基础设施”区块。</b>六张卡片对应六层，每一条都标了“已建模 / 候选 / 情景”；下面的覆盖率阶梯用一根根横条直观表现每加一层的作用。</figcaption></figure>
+</section>
+
+<!-- 09 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">09</span><h2>场景：一年五种工况</h2></div>
+  <p class="lead">“全年利用率 76%”是一个平均数，会掩盖最关键的问题：暑假怎么办？所以单独做了“场景”区块，把一年拆成五种工况，看同样的热每天分给了谁。</p>
+  <table>
+    <thead><tr><th>工况</th><th class="r">回收 kWh/日</th><th class="r">用掉</th><th class="r">利用率</th><th class="r">散排</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>冬季学期</td><td class="r num">11,340</td><td class="r num">9,901</td><td class="r num">87%</td><td class="r num">0</td><td>热远远不够，全部用掉</td></tr>
+      <tr><td>寒假</td><td class="r num">11,340</td><td class="r num">8,532</td><td class="r num">75%</td><td class="r num">1,531</td><td>人少了，但还要采暖</td></tr>
+      <tr><td>春秋学期</td><td class="r num">11,340</td><td class="r num">9,886</td><td class="r num">87%</td><td class="r num">0</td><td>热水为主，基本用掉</td></tr>
+      <tr><td>夏季学期</td><td class="r num">11,340</td><td class="r num">9,935</td><td class="r num">88%</td><td class="r num">0</td><td>规模就是按这个工况定的</td></tr>
+      <tr class="hl"><td>暑假</td><td class="r num">11,340</td><td class="r num">2,840</td><td class="r num">25%</td><td class="r num">8,093</td><td>宿舍空了，大部分只能排掉 → 需要储热</td></tr>
+    </tbody>
+  </table>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/sec_scenes.jpg" alt=""><figcaption><b>冬季学期：</b>橙色热水预热占大头，几乎没有散排。</figcaption></figure>
+    <figure><img src="img/sec_scenes_summer.jpg" alt=""><figcaption><b>暑假：</b>淡蓝色的干冷器散排占了大半，这正是跨季节储热要存下来的那部分。</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>一条横条讲清去向：</b>热水预热、采暖·泳池、温室、管损、干冷器散排，按比例排开，比表格直观。</li>
+    <li><b>每种工况一句说明：</b>数字直接取自测算结果，不手写。</li>
+    <li><b>四张用户卡片：</b>宿舍热水、采暖泳池、温室、干冷器，显示当天供热量和满足了多少需求；“在 3D 里看 →”会滚回顶部，飞到对应设备。内容区块和 3D 互相连通。</li>
+  </ul>
+  <div class="box cool"><h4>场景区块和基础设施的关系</h4><p>场景展示问题（暑假 8,093 kWh/日排掉），基础设施给出解法（跨季节储热夏存冬取）。两块放在一起读，方案的逻辑是闭合的。</p></div>
+</section>
+
+<!-- 10 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">10</span><h2>收益对照：怎么算才公平</h2></div>
+  <p class="lead">收益最容易被质疑，所以口径要先讲清楚：<b>两边跑一样多的算力、给楼里送一样多的热，只比运行用电。</b>不比“谁赚钱”，只比“同样的事，谁用电少”。</p>
+  <h3>计算链</h3>
+  <table>
+    <thead><tr><th>步骤</th><th class="r">MWh/年</th><th>怎么来的</th></tr></thead>
+    <tbody>
+      <tr><td>算力本身用电（两边一样）</td><td class="r num">4,599</td><td>由回收的余热反推：回收量 ÷ 回收率 90%</td></tr>
+      <tr><td>传统做法：风冷机房</td><td class="r num">6,209</td><td>× PUE 1.35（其中冷却 1,610）</td></tr>
+      <tr><td>传统做法：楼里同样的热另外用热泵供</td><td class="r num">1,049</td><td>用掉的热 3,147 ÷ COP 3</td></tr>
+      <tr class="sum"><td>传统做法合计</td><td class="r num">7,258</td><td></td></tr>
+      <tr><td>工博热芯：液冷舱 + 泵和干冷器</td><td class="r num">4,829</td><td>算力用电 × (1 + 辅助 5%)，热直接进环线</td></tr>
+      <tr class="hl"><td><b>新建三站每年少用</b></td><td class="r num">2,429</td><td>约 34%；按 0.73 元/kWh 约 <b>177 万元/年</b></td></tr>
+      <tr><td>+ 既有算力接入（D、E）</td><td class="r num">181</td><td>热泵提温要用电，只算差额</td></tr>
+      <tr><td>+ 跨季节储热</td><td class="r num">79</td><td>冬取的热不用再另外供</td></tr>
+      <tr class="sum"><td>全系统合计</td><td class="r num">2,689</td><td>约 196 万元/年</td></tr>
+    </tbody>
+  </table>
+  <figure><img src="img/sec_benefits.jpg" alt=""><figcaption><b>网站“收益对照”区块。</b>左边两根横条：紫色是两边一样的算力用电，蓝色是冷却，桃色是另外供热；右边是省下的电和构成。下面三张卡片：怎么算的、没算进去的、自己换参数算（链接到沙盘）。</figcaption></figure>
+  <h3>为什么这样定口径</h3>
+  <ul>
+    <li><b>参数不新编：</b>PUE 1.35、COP 3、电价 0.73 元/kWh 都沿用沙盘里已有的默认值，首页和沙盘一致。</li>
+    <li><b>明确写出没算的：</b>GPU 采购、站房建设、运维和折旧；热水从预热温度升到 60℃ 的那一段（两边一样）；用热缺口由学校既有热源补的部分（两边一样）；储热循环泵用电；碳排放。</li>
+    <li><b>省下的是运行电费，不等于净利润。</b>这句话放在页面上，比被评委问出来要好。</li>
+    <li><b>数字由代码算出：</b><code>campusBenefits()</code> 函数计算，并有测试保证“两边算力和用热相同”。</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">11</span><h2>数据来源与诚实边界</h2></div>
+  <p class="lead">方案里很多数字是情景假设，不是实测。与其让人怀疑，不如把每个数字的来源、假设和待核实项都摆出来。这一块是写给认真追问的人看的。</p>
+  <figure><img src="img/sec_sources.jpg" alt=""><figcaption><b>网站“数据来源”区块。</b>空间底图、公开报道、硬件规格三张来源卡片；测算假设表每一行带“待后勤数据”“待信息化办公室核实”等标签；最后是模型与渲染说明、待核实清单。</figcaption></figure>
+  <h3>三种标签</h3>
+  <ul>
+    <li><span class="tag g">已建模</span>：在 3D 里按真实构造建了，位置和规模是设计建议。</li>
+    <li><span class="tag v">候选 · 待核实</span>：工博D / E 的机房规模和冷却方式需要信息化办公室确认。</li>
+    <li><span class="tag o">情景</span>：海光千卡集群的报道只写“在沪”，没有写校区，所以只进测算，不上图。</li>
+  </ul>
+  <h3>空间数据的边界</h3>
+  <p>底图来自 OpenStreetMap（Geofabrik 上海提取，2026-11-17 快照，ODbL 许可）。150 栋建筑里只有 5 栋有实测高度，其余按楼层或类型估算。三站位置是按用热负荷中心选的最近空地，环线和支线沿道路用最短路径自动布线，都是示意路由，需要现场核实。</p>
+</section>
+
+<!-- 12 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">12</span><h2>建模与渲染流程</h2></div>
+  <p class="lead">3D 内容全部用脚本生成，而不是手工摆放。好处是：改一个参数（比如站点位置、放大倍数）可以整体重建，校园和设备永远对得上。</p>
+  <div class="flow">
+    <div class="st"><span class="k">数据</span><b>OSM 校园底图</b><span>建筑轮廓、道路、水系、运动场 → campus.geojson</span></div>
+    <div class="st"><span class="k">建模</span><b>Blender 脚本</b><span>每个区块一个 .blend；设备按真实构造逐件生成</span></div>
+    <div class="st"><span class="k">导出</span><b>glTF</b><span>export_web.py 导出给网页，附带每个物体的类别和站点</span></div>
+    <div class="st on"><span class="k">网页</span><b>Three.js</b><span>hero3d.js 实时渲染、点选、高亮、余热动画</span></div>
+    <div class="st"><span class="k">配图</span><b>Cycles 特写</b><span>面板头图和场景卡片的高质量渲染</span></div>
+  </div>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/bl_sheet.jpg" alt=""><figcaption><b>分块建模：</b>每个环节一个独立模型（配电、算力舱、换热、蓄热罐、热泵、干冷器、温室、食堂、换热小室）。</figcaption></figure>
+    <figure><img src="img/bl_env_campus.jpg" alt=""><figcaption><b>校园底图：</b>OSM 轮廓在 Blender 里拉成白膜，道路、河道、运动场一起生成。</figcaption></figure>
+  </div>
+  <h3>面板配图：Blender Cycles 特写</h3>
+  <div class="g5 grid-wrap">
+    <figure><img src="img/cu_st_A.jpg" alt=""><figcaption>工博A 全站</figcaption></figure>
+    <figure><img src="img/cu_st_B.jpg" alt=""><figcaption>工博B 全站</figcaption></figure>
+    <figure><img src="img/cu_st_C.jpg" alt=""><figcaption>工博C 全站</figcaption></figure>
+    <figure><img src="img/cu_st_D.jpg" alt=""><figcaption>工博D 接入站</figcaption></figure>
+    <figure><img src="img/cu_access.jpg" alt=""><figcaption>工博E 接入站</figcaption></figure>
+    <figure><img src="img/cu_dc_hp.jpg" alt=""><figcaption>算力舱 + 热泵房</figcaption></figure>
+    <figure><img src="img/cu_tank.jpg" alt=""><figcaption>换热 · 蓄热罐</figcaption></figure>
+    <figure><img src="img/cu_cooler_power.jpg" alt=""><figcaption>干冷器 · 箱变</figcaption></figure>
+    <figure><img src="img/cu_greenhouse.jpg" alt=""><figcaption>教学温室</figcaption></figure>
+    <figure><img src="img/cu_sub_dorm.jpg" alt=""><figcaption>宿舍换热小室</figcaption></figure>
+    <figure><img src="img/cu_canteen.jpg" alt=""><figcaption>食堂</figcaption></figure>
+    <figure><img src="img/cu_btes.jpg" alt=""><figcaption>跨季节储热</figcaption></figure>
+    <figure><img src="img/cu_pump.jpg" alt=""><figcaption>中继泵站</figcaption></figure>
+    <figure><img src="img/cu_emc.jpg" alt=""><figcaption>能源管理中心</figcaption></figure>
+    <figure><img src="img/cu_a2.jpg" alt=""><figcaption>A 南侧配套区</figcaption></figure>
+  </div>
+  <p>所有 Blender 脚本、.blend 模型和渲染图都在 <code>heatcore-v2/blender/</code>：主要脚本在 <code>blender/</code>，模型在 <code>blender/models/</code>，辅助检查脚本在 <code>blender/tools/</code>，首页主视觉各版本在 <code>blender/models/hero/</code>。</p>
+</section>
+
+<!-- 13 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">13</span><h2>手机端与沙盘</h2></div>
+  <h3>手机端：同一个故事，换一种排法</h3>
+  <p>手机竖屏上，3D 占上半屏，工具条和环节色块移到 3D 下方；面板从底部升起，只留标签、标题、数字卡片和设备按钮；打开面板时画面往上让，选中的东西不会被挡住。</p>
+  <div class="g5 grid-wrap">
+    <figure><img src="img/m_intro.jpg" alt=""><figcaption>开场俯视（相机自动拉高）</figcaption></figure>
+    <figure><img src="img/m_home.jpg" alt=""><figcaption>落到工博A</figcaption></figure>
+    <figure><img src="img/m_st_B.jpg" alt=""><figcaption>工博B 面板</figcaption></figure>
+    <figure><img src="img/m_scenes.jpg" alt=""><figcaption>场景区块</figcaption></figure>
+    <figure><img src="img/m_benefits.jpg" alt=""><figcaption>收益对照</figcaption></figure>
+  </div>
+  <h3>沙盘：给想自己算的人</h3>
+  <p>首页右上角“进入沙盘”打开原来的沙盘。它保留了深色控制台风格，作为一个“专业工具”和首页区分开：选 GPU 型号（A100、L40S、H100）、每模块卡数、模块数、负载、温室面积，看逐时的余热供需和三种收益口径。</p>
+  <div class="g2 grid-wrap">
+    <figure><img src="img/sandbox.jpg" alt=""><figcaption><b>沙盘主界面：</b>左侧配置、中间校园、右侧能量账本。</figcaption></figure>
+    <figure><img src="img/sandbox_benefit.jpg" alt=""><figcaption><b>沙盘“收益对照”：</b>同电费产出、同服务省电、温室产出。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">14</span><h2>迭代全过程：每次反馈改了什么</h2></div>
+  <p class="lead">网站不是一次画出来的。下面按时间记录你的每一次反馈、我怎么理解、改了什么。很多原则（真实构造、管线直埋、不要围墙）都是在这个过程里定下来的。</p>
+  <div class="g4 grid-wrap">
+    <figure><img src="img/evo_1_block.jpg" alt=""><figcaption>① Blender 静态白膜：单个能源站</figcaption></figure>
+    <figure><img src="img/evo_2_clay.jpg" alt=""><figcaption>② 静态校园白膜渲染</figcaption></figure>
+    <figure><img src="img/evo_3_web3d.jpg" alt=""><figcaption>③ 第一版网页实时 3D</figcaption></figure>
+    <figure><img src="img/evo_4_color.jpg" alt=""><figcaption>④ 设备刷色（被否）</figcaption></figure>
+    <figure><img src="img/evo_5_real.jpg" alt=""><figcaption>⑤ 真实构造、管线直埋</figcaption></figure>
+    <figure><img src="img/evo_6_infra.jpg" alt=""><figcaption>⑥ 加入全套基础设施</figcaption></figure>
+    <figure><img src="img/evo_7_card.jpg" alt=""><figcaption>⑦ 带文字卡片的首页</figcaption></figure>
+    <figure><img src="img/home.jpg" alt=""><figcaption>⑧ 现在：去卡片、俯视开场</figcaption></figure>
+  </div>
+  <div class="tl">
+    <div class="it"><div class="d">11-28 · 开始</div><div class="say">“我想升级一下视觉……按标准的网站做，先准备顶部栏和 hero，用 Blender 做；我们要用同济大学嘉定校区。”</div><div class="do">定下白膜 + 彩色点缀风格、标准官网结构、OSM 真实底图；Blender 在云电脑上建模，产出同步回 Mac。</div></div>
+    <div class="it"><div class="d">11-28</div><div class="say">“1 是不是太小了，2 是不是串联的考虑的太少了，理论上这个闭环能形成起来吗？”</div><div class="do">重新推演规模和串联：按夏季基础用热定规模，梯级用热，算五工况热平衡证明闭环（第 03 章）。你的反馈是“这个太屌了”。</div></div>
+    <div class="it"><div class="d">11-28</div><div class="say">选择“全校一张网”；“擦除白膜”改成“热力开关”。</div><div class="do">方案扩成三站 + 工博环线、700 kW、58 栋楼；hero 从静态图改为可拖动的实时 3D，加入余热点亮动画。</div></div>
+    <div class="it"><div class="d">11-28</div><div class="say">“在我的 Mac mini 上跑起来。”</div><div class="do">项目搬到 Mac 的桌面 / 死丢丢 / heatcore-v2，开发服务器 http://127.0.0.1:5173。</div></div>
+    <div class="it"><div class="d">11-28</div><div class="say">“颜色太重”“糊弄”；“建在地面之上都是特效了”；背景和模型颜色做反了。</div><div class="do">设备改成真实构造与材质；管网全部直埋；浅灰背景 + 纯白模型（第 07 章）。</div></div>
+    <div class="it"><div class="d">11-28</div><div class="say">“渲染好了直接接进网页，不用等我确认；树再放少点。”</div><div class="do">Cycles 特写直接接入面板；减少树木。</div></div>
+    <div class="it"><div class="d">11-28</div><div class="say">“完美，你就做这三个地方吗？我感觉还是不够。” → “都要都要”</div><div class="do">发现“加站不加用户”，补上既有算力接入 D/E、跨季节储热、配套区、储能光伏、中继泵站、管理中心，按六层组织（第 08 章）。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“先把这个卡片删了，好像没什么用。”</div><div class="do">删除首页文字卡片，第一屏交给 3D。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“每一个站点每一个点击都能进去交互效果，现在老是跳到 A。”</div><div class="do">交互改为以当前站点为上下文；站点切换、设备、楼栋、泵站各有面板；合并模型按点击位置找最近的一个（第 05 章）。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“下面的水波纹动画不是很好看。”</div><div class="do">改成贴轮廓的描边 + 柔光 + 光斑，淡入后静止；整站不画描边（第 06 章）。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">导航里“场景”“收益对照”“数据来源”没有内容 → “嗯嗯补上”。</div><div class="do">新增三个区块和页脚，收益由新函数 campusBenefits 计算并加测试（第 09–11 章）。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“这个好像点不了啊。”（× 按钮）</div><div class="do">修好被提示条挡住的 ×，工具条浮到面板上面，手机上 × 不再被淡没。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“开场动画从一个俯视图进去。”</div><div class="do">开场改为全校俯视 → 弧线降落到工博A，手机自动拉高（第 05 章）。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“这个排版改一下。”（工博E 面板）</div><div class="do">面板改为头图在上、标签单独一行、数字卡片（第 06 章）。</div></div>
+    <div class="it"><div class="d">11-29</div><div class="say">“完整放我 Mac mini 上。”</div><div class="do">所有 Blender 模型、渲染图、脚本都同步到 Mac 的项目目录里，不再有只在云电脑上的文件。</div></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">15</span><h2>数字与代码：怎么改、怎么验证</h2></div>
+  <p class="lead">网站上每一个方案数字都来自同一个地方。改假设只改一处，全站自动更新，测试保证前后对得上。</p>
+  <div class="flow">
+    <div class="st"><span class="k">假设</span><b>src/cascade.js</b><span>campusPlan · campusSystem · campusBenefits</span></div>
+    <div class="st"><span class="k">生成</span><b>build_principle_numbers</b><span>node scripts/build_principle_numbers.mjs</span></div>
+    <div class="st"><span class="k">数据</span><b>cascade.json</b><span>public/assets/principle/</span></div>
+    <div class="st on"><span class="k">页面</span><b>home.js</b><span>读 JSON，填进所有 data-num 位置和图表</span></div>
+    <div class="st"><span class="k">守护</span><b>npm test</b><span>41 个测试</span></div>
+  </div>
+  <h3>文件地图</h3>
+  <table>
+    <thead><tr><th style="width:38%">文件</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><code>home.html</code></td><td>首页结构：3D、原理、基础设施、场景、收益对照、数据来源、页脚</td></tr>
+      <tr><td><code>src/hero3d.js</code></td><td>首页 3D：镜头、开场动画、点选、选中效果、余热动画、站点和设备的定位</td></tr>
+      <tr><td><code>src/home.js</code></td><td>首页逻辑：面板内容、站点上下文、场景切换、收益条形图、数字填充</td></tr>
+      <tr><td><code>src/home.css</code></td><td>首页样式（含面板、手机适配）</td></tr>
+      <tr><td><code>src/cascade.js</code></td><td>全校测算：温度梯级、五工况热平衡、覆盖率、收益对照</td></tr>
+      <tr><td><code>src/comparison.js</code> 等</td><td>沙盘用的测算和界面</td></tr>
+      <tr><td><code>public/assets/closeups/</code></td><td>面板配图（Blender Cycles 渲染）</td></tr>
+      <tr><td><code>blender/</code></td><td>建模和渲染脚本、所有 .blend 模型、渲染图</td></tr>
+      <tr><td><code>scripts/dev/</code></td><td>截图检查工具（本文档的截图也由 doc_shots.mjs 生成）</td></tr>
+      <tr><td><code>docs/思路说明/</code></td><td>本文档的源文件和全部配图</td></tr>
+    </tbody>
+  </table>
+  <h3>改一个数字的步骤</h3>
+  <ol>
+    <li>在 <code>src/cascade.js</code> 里改假设（例如每人每天用水 40 L、电价 0.73 元/kWh）。</li>
+    <li>运行 <code>node scripts/build_principle_numbers.mjs</code>，重新生成 <code>cascade.json</code>。</li>
+    <li>运行 <code>npm test</code>，确认 41 个测试通过。</li>
+    <li>刷新 http://127.0.0.1:5173/home.html，原理、基础设施、场景、收益、面板里的数字一起更新。</li>
+  </ol>
+  <div class="box"><h4>每次修改后怎么检查</h4><p>除了测试，每次改动都用无界面 Chrome 在桌面（1440×900）和手机（390×844）两种宽度截图检查，并检查控制台没有报错。交互问题（比如“× 点不了”）会用程序逐个检查按钮在画面上是否真的能被点中。</p></div>
+</section>
+
+<!-- 16 -->
+<section class="ch">
+  <div class="ch-head"><span class="n">16</span><h2>待核实与下一步</h2></div>
+  <p class="lead">网站已经能完整讲清楚方案。要从“方案”走向“项目”，下一步最重要的是拿到学校的真实数据，替换掉假设表里标着“待核实”的部分。</p>
+  <table>
+    <thead><tr><th style="width:30%">需要什么</th><th style="width:22%">找谁</th><th>用来校准什么</th></tr></thead>
+    <tbody>
+      <tr><td>三座站的选址、电源点和 10 kV 容量</td><td>后勤处 / 供电</td><td>站点位置、配电和储能规模</td></tr>
+      <tr><td>环线和支线的实际路由</td><td>后勤处（现场踏勘）</td><td>管网长度、管损、与既有管线是否冲突</td></tr>
+      <tr><td>宿舍人数、用水量、食堂份数、电价</td><td>后勤处</td><td>用热需求、收益</td></tr>
+      <tr><td>济事楼、智信馆机房的规模和冷却方式</td><td>信息化办公室</td><td>工博D / E 能补多少冬季热</td></tr>
+      <tr><td>学校既有锅炉房 / 热源的位置</td><td>后勤处</td><td>冬季尖峰怎么接、缺口谁来补</td></tr>
+      <tr><td>运动场下的地质条件</td><td>地勘、热响应试验</td><td>钻孔储热能不能做、能存多少</td></tr>
+    </tbody>
+  </table>
+  <h3>演示建议（约 3 分钟）</h3>
+  <ol>
+    <li><b>开场 30 秒：</b>等俯视动画落到工博A。“这是嘉定校区，我们按用热负荷选了三个点，用一条环线串起来。”</li>
+    <li><b>点工博A 30 秒：</b>看 IT 负载和供热楼栋；点“液冷算力舱”再点“蓄热罐”，说明热从芯片到环线。</li>
+    <li><b>余热 + 全校 20 秒：</b>管线亮起，看热往哪些楼走。</li>
+    <li><b>原理 30 秒：</b>45℃ → 热水 → 采暖泳池 → 温室，一级一级用。</li>
+    <li><b>场景切到暑假 30 秒：</b>利用率掉到 25% → 引出跨季节储热和覆盖率阶梯。</li>
+    <li><b>收益对照 30 秒：</b>7,258 vs 4,829 MWh，少用三分之一，约 177 万元/年；同时说明没算哪些。</li>
+    <li><b>数据来源 10 秒：</b>哪些是情景、哪些待核实，下一步需要学校哪些数据。</li>
+  </ol>
+  <div class="box warm" style="margin-top:14pt"><h4>打开方式</h4><p>在 Mac 上进入 <code>桌面/死丢丢/heatcore-v2</code>，运行 <code>npm run dev -- --port 5173</code>，浏览器打开 http://127.0.0.1:5173/home.html（首页）或 /index.html（沙盘）。需要离线展示时，双击 <code>启动沙盘.command</code>。</p></div>
+</section>
+
+</body>
+</html>
