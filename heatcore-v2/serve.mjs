@@ -24,6 +24,6 @@ server.listen(port,'127.0.0.1',()=>{
   console.log(`工博热芯 · 嘉定能源沙盘\n${url}\n按 Ctrl+C 结束展示服务。`);
   if(process.argv.includes('--open')){
     const command=process.platform==='darwin'?'open':process.platform==='win32'?'explorer':'xdg-open';
-    const child=spawn(command,[url],{stdio:'ignore',detached:true});child.on('error',()=>{});child.unref();
+    const child=spawn(command,[url+'/home.html'],{stdio:'ignore',detached:true});child.on('error',()=>{});child.unref();
   }
 });

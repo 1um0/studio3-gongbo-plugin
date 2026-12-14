@@ -40,7 +40,8 @@ def plan(rot_deg, title):
     o.append(f'<g transform="translate({x1-x0-130:.0f},140)"><circle r="70" fill="#fff" stroke="#ddd" stroke-width="4"/><line x1="0" y1="0" x2="{nx*60:.0f}" y2="{-ny*60:.0f}" stroke="#d33" stroke-width="12" stroke-linecap="round"/><text x="{nx*100-16:.0f}" y="{-ny*100+16:.0f}" font-size="46" font-weight="700" fill="#d33">N</text></g>')
     o.append('</svg>')
     return f'<figure><figcaption>{title}</figcaption>'+"".join(o)+'</figure>'
-img='/home/pac/.t3/userdata/attachments/14ed4503-d670-4acc-9443-4bee3190ad4b-9ef43580-753a-4609-88cd-19d698e3f42c.jpg'
+from html import escape
+img = escape(sys.argv[1] if len(sys.argv) > 1 else "campus-reference.jpg", quote=True)
 html=f'''<style>.g{{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}figure{{margin:0}}figcaption{{font-weight:600;margin-bottom:8px}}img.shot{{width:100%;border-radius:8px;display:block}}.note{{margin-top:10px;color:var(--muted-foreground);font-size:13px}}</style>
 <div class="g"><figure><figcaption>你的地图截图（北约朝右上）</figcaption><img class="shot" src="{img}"></figure>{plan(54.6,"我们的 OSM 数据，顺时针转 55°，和截图同朝向")}</div>
 <p class="note">橙色 = 当前接入余热管网的 18 栋宿舍和 2 个食堂；能源站 A 在秋谷苑东侧。</p>'''

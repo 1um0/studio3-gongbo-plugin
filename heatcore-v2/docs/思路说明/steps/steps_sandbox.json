@@ -1,0 +1,1 @@
+[{"wait": 6000, "shot": "sandbox"}, {"js": "document.querySelector('[data-tab=benefit]').click()", "wait": 2500, "shot": "sandbox_benefit"}]

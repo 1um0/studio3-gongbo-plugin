@@ -3,3 +3,9 @@ node_modules/
 .dev-server.log
 .shots/
 __pycache__/
+
+.cdp*/
+_archive/
+*.log
+.env*
+*.blend[1-9]

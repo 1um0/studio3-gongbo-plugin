@@ -1,4 +1,5 @@
-B = '/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hb/blender/heatcore/'
+from pathlib import Path
+B = str(Path(__file__).resolve().parents[3] / "blender" / "heatcore") + "/"
 p = B + 'site.py'; s = open(p, encoding='utf-8').read()
 R = [
     # 风洞中心接入（大体量试验楼，冬季采暖）
