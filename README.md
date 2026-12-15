@@ -1,6 +1,6 @@
 # studio3 工博插件
 
-工博热芯是一个嘉定校园三维能源沙盘。在校园地图上搭建液冷算力站、光伏和储热设施，连接用热建筑，调整供热顺序，观察电力消耗与余热利用的变化。
+工博城市插件是面向2029工博馆的分布式城市基础设施原型。新版演示包含模块化算力样机、嘉定校区推演和工博馆互动展项。校园级能源沙盘作为历史方案供回看。
 
 [下载 v1.0.0 完整项目包](https://github.com/XuEimy/studio3-gongbo-plugin/releases/download/v1.0.0/Studio.zip) · [阅读 PDF 图文教程](工博热芯_v2_图文使用教程.pdf)
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-在终端显示的本地地址后加 `/home.html` 查看首页，或打开 `/index.html` 直接进入搭建式沙盘。[项目说明](heatcore-v2/README.md)包含构建和测试命令。
+在终端显示的本地地址后加 `/home.html` 查看新版演示，或打开 `/index.html` 进入历史方案沙盘。Mac 也可双击 [启动沙盘.command](heatcore-v2/启动沙盘.command) 打开本地构建版。[项目说明](heatcore-v2/README.md)包含构建和测试命令。
 
 ## 项目资料
 

@@ -4,452 +4,212 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
-    <title>工博热芯 · 同济嘉定校区能源场景实验室</title>
-    <meta name="description" content="把 GPU 算力的余热，送进温室、热水与低温采暖。同济大学嘉定校区能源情景沙盘。" />
+    <title>工博城市插件 · 从动力到算力</title>
+    <meta name="description" content="面向2029工博馆的分布式城市基础设施系统，以同济大学嘉定校区验证算力插件。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8662b'/%3E%3Cpath fill='%23fff' d='M16 6 26 11.5v9L16 26 6 20.5v-9zm0 4.5-6 3.3v4.4l6 3.3 6-3.3v-4.4z'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="/assets/home-0SjSTUhI.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/home-Dm-fq2wq.css">
+    <script type="module" crossorigin src="/assets/home-qyHaaTNT.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/gpu-catalog-BZ1Suvsn.js">
+    <link rel="stylesheet" crossorigin href="/assets/home-BqJStMOd.css">
   </head>
-  <body>
-    <header class="topbar" id="topbar">
+  <body class="proposal">
+    <header class="topbar scrolled" id="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#top" aria-label="工博热芯 首页">
+        <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-name">工博热芯<small>HEAT CORE</small></span>
+          <span class="brand-name">工博城市插件</span>
         </a>
         <nav class="nav" id="nav" aria-label="主导航">
-          <a href="#top" class="active" aria-current="page">首页</a>
-          <a href="#scenes">方案说明</a>
-          <a href="#evidence">测算依据</a>
-          <a href="#roadmap">一年后流程</a>
+          <a href="#top" aria-current="location">系统构想</a>
+          <a href="#plugin">算力插件</a>
+          <a href="#jiading">嘉定验证</a>
+          <a href="#museum">工博2029</a>
+          <a href="#evidence">证据与数据</a>
         </nav>
         <div class="topbar-actions">
-          <a class="btn btn-primary" href="/index.html">进入沙盘</a>
+          <a class="btn btn-primary" href="#jiading">运行嘉定推演</a>
           <button class="icon-btn menu-btn" id="menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
         </div>
       </div>
     </header>
-
     <main>
-      <section class="hero hero3d" id="top" aria-label="工博热芯 校园 3D 总览">
-        <div class="scene" id="scene" aria-label="嘉定校区实时 3D 模型：桌面直接拖动旋转，按住 Shift 拖动平移，滚轮缩放；触屏单指旋转、双指缩放">
-          <img class="scene-fallback" id="scene-fallback" src="/assets/hero-campus.png" alt="嘉定校区白膜模型与余热管网（静态图）" hidden />
-          <div class="scene-loading" id="scene-loading"><span><i id="scene-bar"></i></span><small>载入嘉定校区模型…</small></div>
-          <div class="scene-labels" id="scene-labels" hidden>
-            <button type="button" data-step="01" style="--c:var(--elec)" aria-label="01 配电接入">1</button>
-            <button type="button" data-step="02" style="--c:var(--violet)" aria-label="02 算力舱">2</button>
-            <button type="button" data-step="03" style="--c:var(--amber)" aria-label="03 换热、蓄热、提温">3</button>
-            <button type="button" data-step="04" style="--c:var(--heat)" aria-label="04 宿舍热水预热">4</button>
-            <button type="button" data-step="05" style="--c:var(--peach)" aria-label="05 食堂公共区地暖">5</button>
-            <button type="button" data-step="06" style="--c:var(--green)" aria-label="06 教学温室">6</button>
-            <button type="button" data-step="07" style="--c:var(--sky)" aria-label="07 干冷器兜底">7</button>
-            <span class="station-tag" data-station="A">工博A</span>
-            <span class="station-tag" data-station="B">工博B</span>
-            <span class="station-tag" data-station="C">工博C</span>
-            <span class="station-tag access" data-station="D">工博D · 接入</span>
-            <span class="station-tag access" data-station="E">工博E · 接入</span>
-          </div>
-          <div class="scene-tip" id="scene-tip" hidden></div>
-
-        </div>
-
-        <div class="hero-tools">
-          <ol class="chips-legend" id="chips-legend" aria-label="区块">
-            <li><button type="button" data-step="01" style="--c:var(--elec)">配电</button></li>
-            <li><button type="button" data-step="02" style="--c:var(--violet)">算力舱</button></li>
-            <li><button type="button" data-step="03" style="--c:var(--amber)">换热蓄热</button></li>
-            <li><button type="button" data-step="04" style="--c:var(--heat)">热水预热</button></li>
-            <li><button type="button" data-step="05" style="--c:var(--peach)">公共区地暖</button></li>
-            <li><button type="button" data-step="06" style="--c:var(--green)">温室</button></li>
-            <li><button type="button" data-step="07" style="--c:var(--sky)">干冷器</button></li>
-          </ol>
-          <div class="tool-btns">
-            <button type="button" class="tool heat-toggle" id="heat-toggle" aria-pressed="false"><span></span>余热</button>
-            <button type="button" class="tool" id="view-home">能源站</button>
-            <button type="button" class="tool" id="view-campus">全校</button>
+      <section class="proposal-hero proposal-width" id="top" aria-labelledby="hero-title">
+        <div class="proposal-intro">
+          <p class="proposal-context"><span></span>面向2029工博馆</p>
+          <h1 id="hero-title">从动力到算力</h1>
+          <h2>分布式城市基础设施插件系统</h2>
+          <p class="proposal-lead">工厂用动力驱动生产。未来城市也可以用本地计算回应公共服务需求。我们把能源、算力、热能与农业组织成按需接入的模块，让工博馆展示基础设施怎样在城市里运行。</p>
+          <div class="cta">
+            <a class="btn btn-primary btn-lg" href="#plugin">查看算力样机</a>
+            <a class="btn btn-ghost btn-lg" href="#jiading">试运行嘉定场景</a>
           </div>
         </div>
-
-        <a class="scroll-next" href="#scenes">往下看原理与节电<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-
-        <aside class="block-panel" id="block-panel" aria-live="polite" hidden>
-          <button class="panel-close" type="button" id="panel-close" aria-label="关闭介绍">×</button>
-          <div class="panel-body" id="panel-body"></div>
-        </aside>
+        <figure class="system-figure" aria-label="四类模块的资源关系">
+          <figcaption>城市插件怎样协同</figcaption>
+          <div class="system-flow" role="group" aria-label="探索四类模块">
+            <button type="button" class="system-node power" data-system="power" aria-pressed="false" aria-controls="system-description">
+              <span class="system-model" aria-hidden="true"><i></i><i></i><i></i></span><strong>能源</strong><small>供电与计量</small>
+            </button>
+            <span class="system-wire wire-electric" aria-hidden="true"></span>
+            <button type="button" class="system-node compute" data-system="compute" aria-pressed="true" aria-controls="system-description">
+              <span class="system-model" aria-hidden="true"><i></i><i></i><i></i></span><strong>算力</strong><small>工博热芯</small>
+            </button>
+            <span class="system-wire wire-heat" aria-hidden="true"></span>
+            <button type="button" class="system-node heat" data-system="heat" aria-pressed="false" aria-controls="system-description">
+              <span class="system-model" aria-hidden="true"><i></i><i></i><i></i></span><strong>热能</strong><small>换热与调节</small>
+            </button>
+            <span class="system-wire wire-use" aria-hidden="true"></span>
+            <button type="button" class="system-node grow" data-system="grow" aria-pressed="false" aria-controls="system-description">
+              <span class="system-model" aria-hidden="true"><i></i><i></i><i></i></span><strong>农业</strong><small>教学种植</small>
+            </button>
+          </div>
+          <div class="system-description" id="system-description" aria-live="polite">
+            <strong id="system-name">工博热芯 · 本地算力</strong>
+            <p id="system-copy">以互动展项或教学任务确定算力规模。算力节点可联网分工，运行产生的热量通过换热接口就近利用。</p>
+          </div>
+        </figure>
+        <div class="proposal-route" aria-label="两阶段应用路线">
+          <a href="#jiading"><span>研发与验证</span><strong>同济大学嘉定校区</strong><small>测任务负载、空间和有效用热</small></a>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <a href="#museum"><span>最终应用场景</span><strong>2029 工博馆</strong><small>将样机接口与展陈方法用于馆内服务</small></a>
+        </div>
       </section>
 
-      <section class="story" id="scenes" aria-label="工博热芯 方案与测算说明">
-        <div class="story-intro">
-          <div class="intro-lead">
-            <span class="intro-rule" aria-hidden="true"></span>
-            <p>算力设备在通电运算时，消耗的电几乎都会变成热量。传统机房一边花电给芯片降温、把热直接排进空气，同一座校园里的宿舍、食堂、教学楼和温室，每天又在花电把水烧热。一边花钱散热，一边花钱产热，能量被白白浪费了两次。</p>
+      <section class="proposal-section proposal-width question-section" aria-labelledby="question-title">
+        <div>
+          <h2 id="question-title">多大的节点，能在现场提供多少服务？</h2>
+          <p>在完成同等计算任务的前提下，研究设备规模、网络条件与就近用热条件如何影响响应时间、占地、用电和实际用上的热量。</p>
+        </div>
+        <p class="cloud-note"><strong>云、边、端各有用途。</strong> 大规模任务可调用集中资源。互动展项、视频分析和车路协同中的部分任务，可在靠近设备的位置处理。嘉定样机先与现有资源比较，再决定是否需要新增节点。<a href="#evidence">查看资料与验证方法</a></p>
+      </section>
+
+      <section class="proposal-section proposal-width" id="plugin" aria-labelledby="plugin-title">
+        <header class="section-heading">
+          <h2 id="plugin-title">算力插件「工博热芯」</h2>
+          <p>从一台服务器起步。把计算、配电计量、换热与独立排热做成可检修、按需组合的单元。</p>
+        </header>
+        <div id="module-exhibit"></div>
+      </section>
+
+      <section class="proposal-section proposal-width" id="jiading" aria-labelledby="jiading-title">
+        <header class="section-heading">
+          <h2 id="jiading-title">嘉定校区研发验证</h2>
+          <p>以现有教学和智能交通实验为调研起点。先测真实任务的吞吐、时延和功率，再在候选点位验证一处短距离热连接。</p>
+        </header>
+        <div class="scenario">
+          <div class="scenario-visual">
+            <div class="campus-stage" id="campus-stage" aria-label="嘉定三维校园与候选样机"></div>
+            <div class="scenario-legend" aria-label="能流图例">
+              <span><i style="--legend:var(--violet)"></i>计算任务</span>
+              <span><i style="--legend:var(--elec)"></i>用电</span>
+              <span><i style="--legend:var(--heat)"></i>有效供热</span>
+              <span><i style="--legend:var(--sky)"></i>散热</span>
+            </div>
+            <dl class="scenario-meters" aria-label="当前一小时模拟数据">
+              <div style="--meter:var(--violet)"><dt>任务吞吐</dt><dd><b id="throughput">—</b> <span id="throughput-unit"></span></dd></div>
+              <div style="--meter:var(--elec)"><dt>设备用电</dt><dd><b id="grid">—</b> <span>kW</span></dd></div>
+              <div style="--meter:var(--heat-ink)"><dt>热端收到</dt><dd><b id="delivered">—</b> <span>kW</span></dd></div>
+              <div style="--meter:#397997"><dt>散热排出</dt><dd><b id="rejected">—</b> <span>kW</span></dd></div>
+            </dl>
           </div>
-          <div class="intro-body">
-            <p>「工博热芯」就是围绕同济大学嘉定校区做的一套算力余热回收构想。页面上方的 3D 模型展示了它落到校园里的样子：我们在用热最集中的生活区、南区和学院区设想了三座液冷算力站（工博 A、B、C，合计 <strong data-num="assumptions.itKW">700</strong> 千瓦算力负载），用一条地下热水环线把它们和周边用热建筑串起来，并预留了济事楼（D）、智信馆（E）两处既有机房的未来接入位。</p>
-            <p>和风冷吹散不同，液冷直接把芯片产生的热带进 45℃ 的循环水里，再按温度从高到低一级级送进校园：先给宿舍、食堂和体育中心预热生活热水，降温后的回水再给教学楼采暖、泳池保温或公共区地暖，最后的低温余热送进教学温室。校园用不完时，站内干冷器负责兜底散热，保证算力设备随时稳定运行；冬天热量不够时，则由校内既有热源照常补足。</p>
+          <form class="scenario-controls" id="scenario-controls">
+            <div class="scenario-control-title"><h3>设置推演条件</h3><button type="reset" class="text-button">恢复默认</button></div>
+            <p class="scenario-status">典型小时 · 情景模拟</p>
+            <div class="form-grid">
+              <label>任务类型<select name="profile"></select></label>
+              <label>GPU 型号<select name="gpu"></select></label>
+              <label>GPU 总数<select name="cards"><option value="1">1 张</option><option value="2" selected>2 张</option><option value="4">4 张</option></select></label>
+              <label>部署节点<select name="nodes"><option value="1">单节点</option><option value="2">双节点</option></select></label>
+              <label>天气<select name="weather"></select></label>
+              <label>附近用热端<select name="heat"></select></label>
+            </div>
+            <p class="control-caption" id="config-note"></p>
+            <div class="scenario-timing">
+              <label for="hour">模拟时间</label><output id="scenario-clock" for="hour">10:00</output>
+              <input type="range" id="hour" name="hour" min="0" max="23" step="1" value="10" />
+              <button class="btn btn-ghost" id="play-day" type="button" aria-pressed="false">播放全天</button>
+            </div>
+            <label class="toggle-line"><input type="checkbox" name="recovery" checked /> 接通余热回收</label>
+          </form>
+        </div>
+        <p class="map-note">地图为嘉定校区建筑白模。点位、连接和用热设施为验证示意，设备符号按可读性放大。<a href="/data/sources.json">地图数据来源</a></p>
+
+        <div class="scenario-readout">
+          <div class="heat-readout">
+            <h3>热量去了哪里</h3>
+            <p id="heat-context"></p>
+            <div class="heat-bar" aria-hidden="true"><i id="bar-use"></i><i id="bar-loss"></i><i id="bar-reject"></i></div>
+            <dl class="heat-ledger">
+              <div><dt>IT 产热</dt><dd id="heat-produced">—</dd></div>
+              <div><dt>换热口回收</dt><dd id="heat-recovered">—</dd></div>
+              <div><dt>送达热端</dt><dd id="heat-use">—</dd></div>
+              <div><dt>输送损失</dt><dd id="heat-loss">—</dd></div>
+              <div><dt>独立排热</dt><dd id="heat-reject">—</dd></div>
+              <div><dt>需额外补热</dt><dd id="heat-backup">—</dd></div>
+            </dl>
+          </div>
+          <div class="cost-readout">
+            <h3>同一小时的运行比较</h3>
+            <div class="comparison-tools">
+              <label for="comparison-mode">比较口径</label>
+              <select id="comparison-mode"><option value="service">同任务、同热服务</option><option value="budget">同电费预算</option></select>
+              <label class="price-control">电价 <input id="scenario-price" type="number" value="0.85" min="0.01" max="5" step="0.01" inputmode="decimal" /> 元/kWh</label>
+            </div>
+            <dl class="comparison-results">
+              <div><dt id="baseline-label">常规散热 ＋ 独立供热</dt><dd id="baseline-result">—</dd></div>
+              <div><dt id="plugin-label">算力插件 ＋ 必要补热</dt><dd id="plugin-result">—</dd></div>
+              <div><dt id="difference-label">插件节省</dt><dd id="difference-result">—</dd></div>
+            </dl>
+            <p class="control-caption" id="comparison-note"></p>
           </div>
         </div>
+      </section>
 
-        <section class="story-part story-principle" id="principle" aria-label="嘉定校区余热管网交互地图">
-          <div class="principle-grid">
-            <figure class="plan-wrap">
-              <div class="plan-box" id="plan"><p class="plan-missing">正在载入热网地图…</p></div>
-              <figcaption>
-                <ul class="legend" aria-label="地图图例">
-                  <li><i class="k trunk"></i>环线主干</li>
-                  <li><i class="k heat"></i>供水</li>
-                  <li><i class="k ret"></i>回水</li>
-                </ul>
-              </figcaption>
-            </figure>
-            <div class="principle-controls">
-              <h4>按环节查看</h4>
-              <div class="principle-buttons" role="group" aria-label="选择要查看的管线或设施">
-                <button type="button" data-path="" aria-pressed="true">显示全部</button>
-                <button type="button" data-path="01" aria-pressed="false">配电</button>
-                <button type="button" data-path="02" aria-pressed="false">算力舱</button>
-                <button type="button" data-path="03" aria-pressed="false">换热环线</button>
-                <button type="button" data-path="04" aria-pressed="false">热水预热</button>
-                <button type="button" data-path="05" aria-pressed="false">低温供暖</button>
-                <button type="button" data-path="06" aria-pressed="false">温室</button>
-                <button type="button" data-path="07" aria-pressed="false">干冷器</button>
-              </div>
-              <div class="principle-selection" aria-live="polite" aria-atomic="true">
-                <h4 id="principle-path-title">热网总览</h4>
-                <p id="principle-path-note">工博 A（生活区）、B（南区）、C（学院区）三座新建液冷算力站通过地下环线相连，向沿线 58 栋建筑供热；D、E 为校内既有机房的接入候选点。</p>
-              </div>
-            </div>
+      <section class="proposal-section proposal-width" id="museum" aria-labelledby="museum-title">
+        <header class="section-heading">
+          <h2 id="museum-title">2029工博馆里的运行展品</h2>
+          <p>从嘉定迁移模块接口、计量方法与展示逻辑，按馆内任务和场地重新配置计算设备和用热端。</p>
+        </header>
+        <div id="museum-exhibit"></div>
+      </section>
+
+      <section class="proposal-section proposal-width evidence-section" id="evidence" aria-labelledby="evidence-title">
+        <header class="section-heading">
+          <h2 id="evidence-title">证据与数据</h2>
+          <p>实地调研和任务基准完成后，用测得的负载、用电与温度替换推演参数。</p>
+        </header>
+        <div class="evidence-grid">
+          <div class="evidence-roadmap">
+            <h3>嘉定验证顺序</h3>
+            <ol>
+              <li><strong>确认任务与点位</strong><p>与教学团队和后勤核对真实任务、既有资源、配电、网络、检修空间和候选热端。</p></li>
+              <li><strong>测单节点与热量闭环</strong><p>记录吞吐、P95 延迟、整机功率、换热前后温度和流量。在用热端停用时检查独立散热。</p></li>
+              <li><strong>用同等任务比较集中与分布式部署</strong><p>控制 GPU 总数与服务质量，分别记录网络条件、用热位置、有效用热及运行耗电。</p></li>
+              <li><strong>验证工博体验</strong><p>用观众任务测试展项交互，确认观众能看懂计算、电力与热量如何关联。</p></li>
+            </ol>
           </div>
-        </section>
-
-        <div class="story-part story-seasons" aria-label="冬季学期与暑假余热利用对比">
-          <div class="season-pair">
-            <article class="season-col">
-              <div class="season-head">
-                <span class="season-label">冬季学期</span>
-                <span class="season-daily">日回收约 <b data-num="scen.winterTerm.recovered">11,340</b> kWh</span>
+          <div class="evidence-details">
+            <details open>
+              <summary>推演假设与测算边界</summary>
+              <div>
+                <p id="model-assumptions">任务负载、温度、用热曲线与运行电价为示例参数。</p>
+                <p>温室面积须按围护、换气、目标温度与气象条件校核。300 L 水在 10 ℃ 可用温差下理论储热约 3.49 kWh，是否设置水箱取决于实际错峰需求。</p>
+                <p>运行比较使用示例电价和同一小时的服务条件。设备、施工与维护费用单独核算。种植收益需由有无余热的种植对照和运营记录估算。</p>
               </div>
-              <p class="season-stat"><strong data-num="scen.winterTerm.utilization">87</strong><em>%</em><span>的回收热实际用上</span></p>
-              <div class="season-bar" aria-hidden="true"><i style="--pct:87%;--bar-c:var(--heat)"></i></div>
-              <p class="season-copy">同一套设备每天回收约 <strong data-num="scen.winterTerm.recovered">11,340</strong> 千瓦时热量。冬季在校人数多，热水与采暖需求大，绝大部分余热都能被校园吸收，不足部分由既有热源补齐。</p>
-            </article>
-            <article class="season-col">
-              <div class="season-head">
-                <span class="season-label">暑假</span>
-                <span class="season-daily">日回收约 <b data-num="scen.winterTerm.recovered">11,340</b> kWh</span>
-              </div>
-              <p class="season-stat"><strong data-num="scen.summerVacation.utilization">25</strong><em>%</em><span>的回收热实际用上</span></p>
-              <div class="season-bar" aria-hidden="true"><i style="--pct:25%;--bar-c:var(--sky)"></i></div>
-              <p class="season-copy">暑假人员减少、采暖停用，只有基础热水等少量需求，其余大部分热量必须通过干冷器排到室外。因此这套方案值不值，不能只看冬天，必须把全年加起来算。</p>
-            </article>
+            </details>
+            <details>
+              <summary>参考资料与设备尺度</summary>
+              <ul>
+                <li><a href="https://www.etsi.org/technical-groups/mec/" target="_blank" rel="noreferrer">ETSI 边缘计算应用与云边协同</a></li>
+                <li><a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_58259bfb30924d6bb225b82b66d1008d.html" target="_blank" rel="noreferrer">工信部面向中小企业的普惠算力部署参考</a></li>
+                <li><a href="https://cdhaw.tongji.edu.cn/37159/list.htm" target="_blank" rel="noreferrer">同济智能交通与智能驾驶实验室</a></li>
+                <li><a href="https://www.supermicro.com/en/products/system/gpu/2u/sys-221ge-nr" target="_blank" rel="noreferrer">Supermicro 2U 四卡服务器尺度参考</a></li>
+                <li><a href="https://deepgreen.energy/hosts" target="_blank" rel="noreferrer">Deep Green 用热端就近布置案例</a></li>
+              </ul>
+            </details>
           </div>
-        </div>
-
-        <div class="story-part story-result" id="benefits" aria-label="三站年度节电测算">
-          <div class="result-grid">
-            <div class="result-figure">
-              <p class="story-saving"><strong data-num="benefits.newSavePct">34</strong><em>%</em><span>三座新建站年度运行用电预计降幅（约）</span></p>
-              <div class="compare-bars" aria-label="传统方案与余热方案年度用电对比">
-                <div class="compare-row">
-                  <span class="compare-name">传统方案</span>
-                  <div class="compare-track"><i style="width:100%;background:#d8dbe0"></i></div>
-                  <span class="compare-val"><b data-num="benefits.legacyTotalMWh">7,258</b> MWh/年</span>
-                </div>
-                <div class="compare-row">
-                  <span class="compare-name">余热方案</span>
-                  <div class="compare-track"><i style="width:66.5%;background:var(--heat)"></i></div>
-                  <span class="compare-val"><b data-num="benefits.moduleTotalMWh">4,829</b> MWh/年</span>
-                </div>
-              </div>
-            </div>
-            <div class="result-copy">
-              <p>对比前提是提供完全相同的算力和校园供热。传统方案需要机房单独散热、校园再单独用热泵烧水供暖；余热方案用回收热替代其中一部分热泵耗电，同时也把循环水泵和干冷器新增的运行用电如实算了进去。</p>
-            </div>
-          </div>
-        </div>
-
-        <section class="story-part story-evidence" id="evidence" aria-label="校园方案与测算依据">
-          <dl>
-            <div><dt>方案范围</dt><dd>嘉定校区设想新建三座液冷算力站，额定 IT 功率合计 <span data-num="assumptions.itKW">700</span> 千瓦；站点选址与管线基于开放地图（OpenStreetMap）规划示意。</dd></div>
-            <div><dt>测算前提</dt><dd>按 GPU 平均负载 75%、余热回收率 90% 计算；全年能耗由冬季学期、过渡季、夏季学期、寒假、暑假五种典型工况按天数汇总，年度对照仅统计新建三站。</dd></div>
-            <div><dt>怎么看结果</dt><dd>这里算的是运行阶段的情景用电，不含服务器采购、土建管网建设与后期维护费用。要落地还需用学校实际的用热、电价与机房数据做核实。</dd></div>
-          </dl>
-          <div class="story-links"><a href="/assets/principle/plan.svg">查看管网示意图</a><a href="/assets/principle/cascade.json">查看完整测算数据</a><a href="/data/sources.json">查看地图来源</a></div>
-        </section>
-
-        <section class="story-part story-roadmap" id="roadmap" aria-label="第六章：一年运行与一年后增热省电流程图">
-          <div class="flow-svg-scroll">
-            <svg class="flow-diagram" viewBox="0 0 1320 724" role="img" aria-label="第一年能量电力流向与一年后扩容增热省电流程图">
-              <defs>
-                <marker id="arr-elec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#2f8fd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-heat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#e85d22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#249655" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#48a3d3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#d99100" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#7a5cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#9aa0a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-              </defs>
-
-              <!-- 泳道标注（左侧极简时间轴） -->
-              <g class="fg-lane">
-                <line x1="42" y1="74" x2="42" y2="314" stroke="#eceef2" stroke-width="1.5"/>
-                <rect x="6" y="42" width="72" height="26" rx="13" fill="#111214"/>
-                <text x="42" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">第一年</text>
-                <text x="42" y="92" text-anchor="middle" fill="#8b9099" font-size="11.5">三座新建站</text>
-                <text x="42" y="109" text-anchor="middle" fill="#8b9099" font-size="11.5" class="fg-mono"><tspan data-num="assumptions.itKW">700</tspan> kW</text>
-
-                <line x1="42" y1="454" x2="42" y2="692" stroke="#eceef2" stroke-width="1.5"/>
-                <rect x="2" y="422" width="80" height="26" rx="13" fill="#111214"/>
-                <text x="42" y="439" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">一年之后</text>
-                <text x="42" y="472" text-anchor="middle" fill="#8b9099" font-size="11.5">扩容增热</text>
-                <text x="42" y="489" text-anchor="middle" fill="#8b9099" font-size="11.5">继续省电</text>
-              </g>
-
-              <!-- 泳道水平分割细线（断开留给两条跨年主连线） -->
-              <line x1="108" y1="376" x2="230" y2="376" stroke="#e6e8ec" stroke-width="1" stroke-dasharray="4 5"/>
-              <line x1="274" y1="376" x2="1040" y2="376" stroke="#e6e8ec" stroke-width="1" stroke-dasharray="4 5"/>
-              <line x1="1264" y1="376" x2="1308" y2="376" stroke="#e6e8ec" stroke-width="1" stroke-dasharray="4 5"/>
-
-              <!-- ==================== 所有流程连线（零交叉拓扑） ==================== -->
-              <g fill="none">
-                <!-- 1 → 2：电网供电到液冷站 -->
-                <path d="M 322 158 L 376 158" stroke="#2f8fd8" stroke-width="2.2" marker-end="url(#arr-elec)"/>
-
-                <!-- 2 顶部 → 4 顶部：液冷替代传统机房空调散热 -->
-                <path d="M 485 84 L 485 28 Q 485 16 497 16 L 1140 16 Q 1152 16 1152 28 L 1152 40" stroke="#7a5cff" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-violet)"/>
-
-                <!-- 2 → 3A/3B/3C 三叉分流 -->
-                <path d="M 590 158 L 620 158 Q 630 158 630 148 L 630 120 Q 630 110 640 110 L 668 110" stroke="#e85d22" stroke-width="2.6" marker-end="url(#arr-heat)"/>
-                <path d="M 590 158 L 620 158 Q 630 158 630 168 L 630 206 Q 630 216 640 216 L 668 216" stroke="#b3b8c0" stroke-width="1.5" marker-end="url(#arr-muted)"/>
-                <path d="M 590 158 L 620 158 Q 630 158 630 168 L 630 282 Q 630 292 640 292 L 668 292" stroke="#48a3d3" stroke-width="2" marker-end="url(#arr-sky)"/>
-
-                <!-- 3A → 4：余热替代校内热泵供热 -->
-                <path d="M 936 110 L 994 110" stroke="#249655" stroke-width="2.4" marker-end="url(#arr-green)"/>
-
-                <!-- 跨年连线 A：第一年淡季外排 533 MWh → 下半区跨季节地下储热 -->
-                <path d="M 804 328 L 804 348 Q 804 360 792 360 L 264 360 Q 252 360 252 372 L 252 418" stroke="#48a3d3" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-sky)"/>
-
-                <!-- 跨年连线 B：第一年基础盘 → 扩展后全年总账 -->
-                <path d="M 1152 246 L 1152 418" stroke="#249655" stroke-width="2.2" marker-end="url(#arr-green)"/>
-
-                <!-- 下半区上行：跨季节储热 → 冬季增热产出 → 汇流总账 -->
-                <path d="M 392 486 L 444 486" stroke="#d99100" stroke-width="2.2" marker-end="url(#arr-amber)"/>
-                <path d="M 868 486 L 900 486 Q 912 486 912 498 L 912 548 Q 912 560 924 560 L 946 560" stroke="#d99100" stroke-width="2" marker-end="url(#arr-amber)"/>
-
-                <!-- 下半区下行：既有机房接入 → 新增热产出 → 汇流总账 -->
-                <path d="M 392 634 L 444 634" stroke="#7a5cff" stroke-width="2.2" marker-end="url(#arr-violet)"/>
-                <path d="M 868 634 L 900 634 Q 912 634 912 622 L 912 572 Q 912 560 924 560 L 946 560" stroke="#7a5cff" stroke-width="2" marker-end="url(#arr-violet)"/>
-              </g>
-
-              <!-- 线上注释标签（纯白衬底保证字迹绝对清晰） -->
-              <g font-size="11.5" font-weight="500">
-                <rect x="698" y="5" width="234" height="22" rx="11" fill="#ffffff"/>
-                <text x="815" y="20" text-anchor="middle" fill="#6b52db">液冷替传统机房空调，净省 <tspan class="fg-mono" font-weight="600" data-num="benefits.coolingSaveMWh">1,380</tspan> MWh</text>
-
-                <text x="965" y="100" text-anchor="middle" fill="#1e8048" font-size="11">替热泵</text>
-
-                <rect x="404" y="348" width="256" height="24" rx="12" fill="#ffffff" stroke="#e4eef4" stroke-width="1"/>
-                <text x="532" y="364" text-anchor="middle" fill="#23759e">暑假外排 <tspan class="fg-mono" font-weight="600" data-num="annual.rejectedMWh">533</tspan> MWh 转存地下，不再白排</text>
-
-                <rect x="1052" y="330" width="200" height="24" rx="12" fill="#ffffff" stroke="#dcf0e4" stroke-width="1"/>
-                <text x="1152" y="346" text-anchor="middle" fill="#1c7a45">第一年基础：省电 <tspan class="fg-mono" font-weight="600" data-num="benefits.newSaveMWh">2,429</tspan> MWh</text>
-              </g>
-
-              <!-- ==================== 第一年节点 ==================== -->
-              <!-- 节点 1：电网供电 -->
-              <g>
-                <rect x="108" y="84" width="214" height="148" rx="12" fill="#ffffff" stroke="#e4e6eb" stroke-width="1.2"/>
-                <circle cx="128" cy="108" r="4.5" fill="#2f8fd8"/>
-                <text x="140" y="112" fill="#111214" font-size="13" font-weight="600">电网供电</text>
-                <text x="124" y="152" fill="#111214" font-size="27" font-weight="600" class="fg-mono" data-num="benefits.moduleTotalMWh">4,829</text>
-                <text x="218" y="152" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <line x1="124" y1="170" x2="306" y2="170" stroke="#f0f1f4" stroke-width="1"/>
-                <text x="124" y="191" fill="#525760" font-size="12.5">IT 算力用电　<tspan fill="#111214" font-weight="600" class="fg-mono" data-num="benefits.itMWh">4,599</tspan> MWh</text>
-                <text x="124" y="213" fill="#525760" font-size="12.5">水泵干冷器　<tspan fill="#111214" font-weight="600" class="fg-mono" data-num="benefits.auxMWh">230</tspan> MWh</text>
-              </g>
-
-              <!-- 节点 2：三座液冷算力站 -->
-              <g>
-                <rect x="380" y="84" width="210" height="148" rx="12" fill="#ffffff" stroke="#e4e6eb" stroke-width="1.2"/>
-                <circle cx="400" cy="108" r="4.5" fill="#7a5cff"/>
-                <text x="412" y="112" fill="#111214" font-size="13" font-weight="600">液冷回收余热</text>
-                <text x="396" y="152" fill="#111214" font-size="27" font-weight="600" class="fg-mono" data-num="annual.recoveredMWh">4,139</text>
-                <text x="490" y="152" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <line x1="396" y1="170" x2="574" y2="170" stroke="#f0f1f4" stroke-width="1"/>
-                <text x="396" y="191" fill="#525760" font-size="12.5">75% 平均负载 · 90% 回收</text>
-                <text x="396" y="213" fill="#525760" font-size="12.5">换热输出 45℃ 校园热水</text>
-              </g>
-
-              <!-- 节点 3A：校园实际用热 -->
-              <g>
-                <rect x="672" y="44" width="264" height="132" rx="12" fill="#ffffff" stroke="#f1c7b5" stroke-width="1.4"/>
-                <circle cx="692" cy="68" r="4.5" fill="#e85d22"/>
-                <text x="704" y="72" fill="#111214" font-size="13" font-weight="600">校园实际用热</text>
-                <rect x="848" y="55" width="74" height="22" rx="6" fill="#fff3ed"/>
-                <text x="885" y="70" text-anchor="middle" fill="#b64218" font-size="11.5" font-weight="600">利用率 <tspan class="fg-mono" data-num="annual.utilization">76</tspan>%</text>
-
-                <text x="688" y="112" fill="#111214" font-size="27" font-weight="600" class="fg-mono" data-num="annual.usedMWh">3,147</text>
-                <text x="782" y="112" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <text x="846" y="112" fill="#b64218" font-size="12" font-weight="600">覆盖 <tspan class="fg-mono" data-num="system.base.coverage.newOnly" data-dec="1">17.9</tspan>%</text>
-
-                <line x1="688" y1="130" x2="920" y2="130" stroke="#f4ebe6" stroke-width="1"/>
-                <text x="688" y="154" fill="#525760" font-size="12">热水 <tspan fill="#111214" font-weight="600" class="fg-mono" data-num="annual.dhw">2,438</tspan> · 采暖泳池 <tspan fill="#111214" font-weight="600" class="fg-mono" data-num="annual.byStageMWh.space">691</tspan> · 温室 <tspan fill="#111214" font-weight="600" class="fg-mono" data-num="annual.byStageMWh.greenhouse">18</tspan></text>
-              </g>
-
-              <!-- 节点 3B：管网热损 -->
-              <g>
-                <rect x="672" y="190" width="264" height="50" rx="10" fill="#fafafa" stroke="#e6e8ec" stroke-width="1" stroke-dasharray="4 3"/>
-                <circle cx="692" cy="215" r="3.5" fill="#9aa0a8"/>
-                <text x="704" y="219" fill="#525760" font-size="12.5">管网传输热损</text>
-                <text x="920" y="219" text-anchor="end" fill="#525760" font-size="13" font-weight="600" class="fg-mono"><tspan data-num="annual.lossMWh">459</tspan> MWh/年</text>
-              </g>
-
-              <!-- 节点 3C：淡季外排 -->
-              <g>
-                <rect x="672" y="256" width="264" height="72" rx="12" fill="#f7fbfd" stroke="#b9dce9" stroke-width="1.3"/>
-                <circle cx="692" cy="280" r="4.5" fill="#48a3d3"/>
-                <text x="704" y="284" fill="#1b5c7d" font-size="13" font-weight="600">暑假等淡季外排（干冷器）</text>
-                <text x="688" y="313" fill="#1b5c7d" font-size="19" font-weight="600" class="fg-mono" data-num="annual.rejectedMWh">533</text>
-                <text x="738" y="313" fill="#5d8da6" font-size="12" class="fg-mono">MWh/年</text>
-                <text x="920" y="313" text-anchor="end" fill="#4f7c94" font-size="11.5">下一年改存地下 ↓</text>
-              </g>
-
-              <!-- 节点 4：第一年省电账本 -->
-              <g>
-                <rect x="998" y="44" width="308" height="202" rx="14" fill="#f6fcf8" stroke="#bce2ca" stroke-width="1.5"/>
-                <circle cx="1018" cy="68" r="4.5" fill="#249655"/>
-                <text x="1030" y="72" fill="#111214" font-size="13.5" font-weight="600">第一年省电账本</text>
-                <rect x="1234" y="55" width="56" height="22" rx="6" fill="#dff4e7"/>
-                <text x="1262" y="70" text-anchor="middle" fill="#17703d" font-size="12" font-weight="700" class="fg-mono">-<tspan data-num="benefits.newSavePct">34</tspan>%</text>
-
-                <text x="1014" y="116" fill="#17703d" font-size="30" font-weight="600" class="fg-mono" data-num="benefits.newSaveMWh">2,429</text>
-                <text x="1118" y="116" fill="#527a63" font-size="12.5" class="fg-mono">MWh/年</text>
-                <text x="1290" y="116" text-anchor="end" fill="#17703d" font-size="13" font-weight="600">约 <tspan class="fg-mono" data-num="benefits.newSaveWan">177</tspan> 万元</text>
-
-                <text x="1014" y="142" fill="#525760" font-size="12">对比传统 <tspan class="fg-mono" font-weight="600" data-num="benefits.legacyTotalMWh">7,258</tspan> → 余热 <tspan class="fg-mono" font-weight="600" data-num="benefits.moduleTotalMWh">4,829</tspan> MWh/年</text>
-
-                <line x1="1014" y1="160" x2="1290" y2="160" stroke="#d9ecdf" stroke-width="1"/>
-                <circle cx="1020" cy="184" r="3" fill="#7a5cff"/>
-                <text x="1030" y="188" fill="#3a4047" font-size="12.5">液冷替机房空调净省</text>
-                <text x="1290" y="188" text-anchor="end" fill="#111214" font-size="13" font-weight="600" class="fg-mono"><tspan data-num="benefits.coolingSaveMWh">1,380</tspan> MWh</text>
-
-                <circle cx="1020" cy="214" r="3" fill="#249655"/>
-                <text x="1030" y="218" fill="#3a4047" font-size="12.5">余热替校内热泵供热</text>
-                <text x="1290" y="218" text-anchor="end" fill="#111214" font-size="13" font-weight="600" class="fg-mono"><tspan data-num="benefits.legacyHeatMWh">1,049</tspan> MWh</text>
-              </g>
-
-              <!-- ==================== 一年之后节点 ==================== -->
-              <!-- 路径 ②（上行）：跨季节地下储热 -->
-              <g>
-                <rect x="108" y="422" width="284" height="126" rx="12" fill="#ffffff" stroke="#ebd8a7" stroke-width="1.4"/>
-                <circle cx="128" cy="446" r="4.5" fill="#d99100"/>
-                <text x="140" y="450" fill="#111214" font-size="13" font-weight="600">增热路径 ① · 运动场跨季节储热</text>
-                <text x="124" y="476" fill="#525760" font-size="12.5"><tspan class="fg-mono" font-weight="600" fill="#111214" data-num="system.holes">198</tspan> 口 100 m 地下钻孔，把夏天余热</text>
-                <text x="124" y="497" fill="#525760" font-size="12.5">存进地层，留待冬季采暖高峰取出</text>
-                <line x1="124" y1="512" x2="376" y2="512" stroke="#f5efe0" stroke-width="1"/>
-                <text x="124" y="533" fill="#8f6000" font-size="12">注入 <tspan class="fg-mono" font-weight="600" data-num="system.base.btesChargeMWh">433</tspan> MWh · 外排降至 <tspan class="fg-mono" font-weight="600" data-num="system.base.rejectedMWh">52</tspan> MWh</text>
-              </g>
-
-              <g>
-                <rect x="448" y="422" width="420" height="126" rx="12" fill="#ffffff" stroke="#e4e6eb" stroke-width="1.2"/>
-                <text x="468" y="450" fill="#8b9099" font-size="12" font-weight="600">跨季节储热增量产出</text>
-                <text x="850" y="450" text-anchor="end" fill="#525760" font-size="12">余热利用率 <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="annual.utilization">76</tspan>% → <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="system.base.utilization.withBtes" data-dec="1">81.8</tspan>%</text>
-
-                <text x="468" y="496" fill="#b64218" font-size="24" font-weight="600" class="fg-mono">+<tspan data-num="system.base.btesOutMWh">238</tspan></text>
-                <text x="540" y="496" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <text x="468" y="522" fill="#525760" font-size="12">冬季取出可用热</text>
-
-                <line x1="654" y1="468" x2="654" y2="528" stroke="#eceef2" stroke-width="1"/>
-
-                <text x="676" y="496" fill="#17703d" font-size="24" font-weight="600" class="fg-mono">+<tspan data-num="benefits.btesSaveMWh">79</tspan></text>
-                <text x="734" y="496" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <text x="676" y="522" fill="#525760" font-size="12">再省校内热泵电</text>
-              </g>
-
-              <!-- 路径 ①（下行）：接入校内既有机房 -->
-              <g>
-                <rect x="108" y="572" width="284" height="126" rx="12" fill="#ffffff" stroke="#d5cdf7" stroke-width="1.4"/>
-                <circle cx="128" cy="596" r="4.5" fill="#7a5cff"/>
-                <text x="140" y="600" fill="#111214" font-size="13" font-weight="600">增热路径 ② · 接入校内既有机房</text>
-                <text x="124" y="626" fill="#525760" font-size="12.5">济事楼 D + 智信馆 E（按 <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="system.existingKW">300</tspan> kW 计）</text>
-                <text x="124" y="647" fill="#525760" font-size="12.5">回收机房废热，经热泵提温送入环线</text>
-                <line x1="124" y1="662" x2="376" y2="662" stroke="#f0edfb" stroke-width="1"/>
-                <text x="124" y="683" fill="#5b43c9" font-size="12">提温热泵补电 <tspan class="fg-mono" font-weight="600" data-num="system.base.hpGridMWh">540</tspan> MWh/年（COP 4）</text>
-              </g>
-
-              <g>
-                <rect x="448" y="572" width="420" height="126" rx="12" fill="#ffffff" stroke="#e4e6eb" stroke-width="1.2"/>
-                <text x="468" y="600" fill="#8b9099" font-size="12" font-weight="600">既有机房接入增量产出</text>
-                <text x="850" y="600" text-anchor="end" fill="#525760" font-size="12">全校覆盖率 <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="system.base.coverage.newOnly" data-dec="1">17.9</tspan>% → <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="system.base.coverage.withExisting" data-dec="1">30.2</tspan>%</text>
-
-                <text x="468" y="646" fill="#b64218" font-size="24" font-weight="600" class="fg-mono">+<tspan data-num="system.base.existingUsedMWh">2,162</tspan></text>
-                <text x="564" y="646" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <text x="468" y="672" fill="#525760" font-size="12">新增校园可用热</text>
-
-                <line x1="654" y1="618" x2="654" y2="678" stroke="#eceef2" stroke-width="1"/>
-
-                <text x="676" y="646" fill="#17703d" font-size="24" font-weight="600" class="fg-mono">+<tspan data-num="benefits.existingSaveMWh">181</tspan></text>
-                <text x="748" y="646" fill="#8b9099" font-size="12" class="fg-mono">MWh/年</text>
-                <text x="676" y="672" fill="#525760" font-size="12">差额再省电</text>
-              </g>
-
-              <!-- 终点汇流：扩展后全年总账（纯白底 + 精致双色强调，彻底告别黑底块） -->
-              <g>
-                <rect x="950" y="422" width="356" height="276" rx="14" fill="#ffffff" stroke="#111214" stroke-width="1.6"/>
-                <rect x="950" y="422" width="356" height="40" rx="14" fill="#f7f8fa"/>
-                <rect x="950" y="446" width="356" height="16" fill="#f7f8fa"/>
-                <line x1="950" y1="462" x2="1306" y2="462" stroke="#e4e6eb" stroke-width="1"/>
-                <text x="972" y="447" fill="#111214" font-size="13.5" font-weight="700">扩展后全年总账</text>
-                <text x="1284" y="447" text-anchor="end" fill="#6e737d" font-size="11.5">三站 + 储热 + 既有机房</text>
-
-                <text x="972" y="492" fill="#6e737d" font-size="12">校园全年总可用热</text>
-                <text x="972" y="528" fill="#d94e16" font-size="30" font-weight="600" class="fg-mono" data-num="system.base.totalUsedMWh">5,547</text>
-                <text x="1076" y="528" fill="#8b9099" font-size="12.5" class="fg-mono">MWh/年</text>
-                <text x="1284" y="526" text-anchor="end" fill="#111214" font-size="12.5">覆盖全校 <tspan class="fg-mono" font-weight="700" data-num="system.base.coverage.withBtes" data-dec="1">31.5</tspan>%</text>
-
-                <line x1="972" y1="548" x2="1284" y2="548" stroke="#eceef2" stroke-width="1"/>
-
-                <text x="972" y="576" fill="#6e737d" font-size="12">全年总省电量</text>
-                <text x="972" y="612" fill="#17703d" font-size="30" font-weight="600" class="fg-mono" data-num="benefits.totalSaveMWh">2,689</text>
-                <text x="1076" y="612" fill="#8b9099" font-size="12.5" class="fg-mono">MWh/年</text>
-                <text x="1284" y="610" text-anchor="end" fill="#17703d" font-size="13" font-weight="600">约 <tspan class="fg-mono" data-num="benefits.totalSaveWan">196</tspan> 万元/年</text>
-
-                <line x1="972" y1="632" x2="1284" y2="632" stroke="#eceef2" stroke-width="1"/>
-                <text x="972" y="656" fill="#525760" font-size="11.5">省电构成：<tspan class="fg-mono" font-weight="600" fill="#111214" data-num="benefits.newSaveMWh">2,429</tspan> + <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="benefits.btesSaveMWh">79</tspan> + <tspan class="fg-mono" font-weight="600" fill="#111214" data-num="benefits.existingSaveMWh">181</tspan> MWh/年</text>
-                <text x="972" y="679" fill="#8b9099" font-size="11">若纳入 <tspan class="fg-mono" data-num="system.hygonKW">500</tspan> kW 既有机房情景，全校覆盖率可达 <tspan class="fg-mono" data-num="system.hygon.coverage.withBtes">49</tspan>%</text>
-              </g>
-            </svg>
-          </div>
-        </section>
-
-        <div class="home-next">
-          <p>上面展示的是嘉定校区 700 千瓦的整校设想。如果你想自己换 GPU 型号、改卡数，或者调整热水、采暖和温室规模，可以进沙盘单独测算。</p>
-          <a class="btn btn-primary" href="/index.html">进入沙盘自行测算 →</a>
         </div>
       </section>
     </main>
-
-    <footer class="site-foot">
-      <div class="foot-inner">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <p><b>工博热芯</b> · 同济大学嘉定校区 GPU 余热回收情景。数字为情景测算，不是实测；地图 © OpenStreetMap contributors。</p>
-        <a href="#top">回到顶部 ↑</a>
-      </div>
-    </footer>
+    <footer class="proposal-width proposal-footer"><span>工博城市插件 · 同济大学设计创意学院</span><a href="/index.html">打开历史方案的校园级沙盘 ↗</a></footer>
   </body>
 </html>
